@@ -44,7 +44,7 @@ Der gemeinsame Implementierungsweg lautet: ein bestehendes Orbit-Widget oder ein
 
 ## Repository-Status
 
-**Geprüfter Tatsachenstand:** Bestätigt: Öffentlicher Platzhalter mit einem README.MD. Keine Produktcode-, Lizenz-, Build-, Release- oder Installer-Artefakte auf main. Der Branch docs/pinkstaros-preparation-20261218 enthält Vorbereitungstexte, aber keine ausführbare Funktion.
+**Geprüfter Tatsachenstand:** Bestätigt: Öffentlicher Platzhalter mit einem README.MD. Keine Produktcode-, Lizenz-, Build-, Release- oder Installer-Artefakte auf main. Der einzige nachgewiesene Commit ist `1a98c2302a0bfb6fc0ab13d4195849fc1ad4` mit der Bezeichnung „Add files via upload“. Es gibt keine nachgewiesenen produktiven Dateien oder Artefakte.
 
 Vor der Arbeit wurde der tatsächliche öffentliche Repositoryzustand geprüft. `Kosmos` ist in GitHub unter `MadeByMoritz/Kosmos` auffindbar. Ein konkreter Implementierungsnachweis wird für keine Funktion unterstellt, wenn kein Code, Manifest oder dokumentierter Build vorliegt. Platzhalter-Repositories haben einen README-, Beschreibung- oder Initialisierungsstand, aber noch keine belastbare Produktimplementierung. Der aktuelle Stand darf nicht als „Beta“, „Stable“, „fertig“ oder „produktionsbereit“ dargestellt werden.
 
@@ -4668,3 +4668,388 @@ Die UI darf keinen Pauschalfehler zeigen. Der konkrete Fehlerschritt, der bekann
 ## Dokumentationsabschluss
 
 Dieses Dokument ist umfangreicher als ein Repository-README in einem Platzhalterprojekt und darf daher erst als Spezifikation, nicht als Implementierungsnachweis verstanden werden. Die nächste Aufgabe ist kein weiteres Branding- oder Feature-Listing, sondern ein minimales, isoliert testbares Feature mit eindeutiger Abnahme. Erst wenn ein Commit, Build, Test und Remote-Stand existieren, darf der Status auf „implementiert“ oder „verifiziert“ erhöht werden.
+
+
+# Kosmos-/Nova-Addendum: öffentlicher Ist-Zustand und ausführbare Planfreigaben
+
+## Statusnachtrag zu Repository und Roadmap
+
+**Repositoryfact — public fact.** Das öffentliche Repository `MadeByMoritz/Kosmos` ist auf `main` mit einer README-Datei `README.MD` dokumentiert. Die README enthält 15 Bytes Platzhaltertext „README ODER SO“. Die Repositorymetadaten nennen „Installer for PinkStarOS“, führen aber keine Sprache, keine Lizenz und keinen Quellbaum auf. Der einzige sichtbare Commit ist ein Upload-Commit. Daraus ergibt sich für jede nachfolgende Spezifikation: **Kosmos hat keine nachgewiesene Implementierung**. Eine Referenz auf die Roadmap darf nicht in einen Implementierungsstand umgedeutet werden.
+
+**PinkStarOS — private repository/public roadmap evidence.** Das Repository `MadeByMoritz/PinkStarOS` wird in GitHub-Metadaten als privat geführt. Sein öffentlich nachvollziehbarer README-Stand beschreibt eine geplante Debian-13-Trichie-Distribution und bestätigt, dass bisher nur Branding und Schriftdateien liegen. Die Roadmap-Dokumente sagen ausdrücklich, dass sie Planung und nicht implementierte Funktionen darstellen. In der Roadmap heißen die Arbeitsbestandteile unter anderem Nova, SYSTEM, RELEASE, Nebel, Apsis, Perihel, Umbra, Aurora, Zenit und Parallax. Diese Namen sind Spezifikations- oder Vorschlagsnamen; sie sind kein Nachweis einer vorhandenen Quellimplementierung.
+
+**Nova — planned, not public implementation.** NOVA ist in der Roadmap als „Installer-only ISO“ beschrieben. Der Arbeitsname war `MadeByMoritz/moritz-nova`, Rust mit Orbit Kit, UI getrennt vom privilegierten Root-Backend. Der öffentliche Kosmos-Repositoryname ist nicht der NOVA-Quellbaum. Die öffentliche Liste enthält keinen belastbaren Nova-Quellbaum oder ein Nova-Release-Artefakt. Alle hier aufgestellten Nova-Details sind deshalb Entwurfsanforderungen und müssen vor Abschluss in einem Code- und Testcommit verifiziert werden.
+
+**Orbit — public relevant implementation.** Orbit ist öffentlich und implementiert einen Wayland-Compositor in Rust. Es ist ein eigenständiges Projekt auf Debian-Basis und nicht Teil des Kosmos-Quellbaums. Orbit 1.0.0 wird als eigenständige Desktopumgebung dokumentiert. Zusätzliche echte Geräteprüfungen sind in der Roadmap weiterhin offen. Orbit darf als UI- und Betriebssystem-Referenz dienen, aber nicht als Nachweis eines Kosmos-Installers.
+
+**Orbit Kit — public evidence.** Der veröffentlichte Workspace enthält `crates/orbit-kit`. Das Crate manifestiert `publish = false`. Der Workspace setzt Orbit Kit damit nicht als veröffentlichtes crates.io-Paket frei. Die öffentliche Quelle verwendet CPU-Rendering mit `tiny-skia`, Text mit `cosmic-text`, SVG mit `resvg`, eine retained Widget-Arena, `WidgetId` mit Generation, Druck-/Fokus-/Popups-/Drag-and-Drop-Ereignisse und einen optionalen Wayland-Backend hinter der Feature-Flag `wayland`. Der Core kann mit deaktivierter Wayland-Feature headless layouten und rendern. Diese Fakten sind relevant für einen möglichen Nova-UI-Prototyp, nicht Beweis einer existierenden Nova-UI.
+
+**Lizenz — License verification open.** Orbit-Quellheader nennen `LicenseRef-MOL-1.0`. Die GitHub-Lizenzmetadaten melden `NOASSERTION`; das ist kein Ersatz für einen Lizenzreview. Kosmos hat selbst keine öffentliche Lizenzdatei und keine öffentliche Lizenzmetadaten. Keine Moritz-Logo-, Schrift- oder Orbit-Abhängigkeit darf deshalb ohne neue explizite Freigabe übernommen oder distributed werden.
+
+## Diskrepanzen, die nicht als Implementierung gelten
+
+Das Repository einer Komponente kann öffentlich und die Komponente trotzdem unimplementiert sein. Dieses Dokument unterscheidet deshalb vier Ebenen:
+
+1. **Belegt / public fact:** Ein Repository oder Quelltext ist öffentlich beobachtbar.
+2. **Geplant / planned:** Die PinkStarOS-Roadmap verlangt oder schlägt Verhalten vor.
+3. **Optional / optional:** Das Verhalten ist nur mit separater Lizenz-, UX-, Security- oder Hardwarefreigabe vorgesehen.
+4. **Implementiert / implemented:** Ein Commit, eine ausführbare Datei und ein Buildbeleg existieren im geprüften Repo.
+5. **Verifiziert / verified:** Der konkrete Test wurde in einer dokumentierten Umgebung ausgeführt und verlinkt.
+
+Ein Häkchen in einem Roadmap-Markdown-Dokument ist kein „implemented“-Nachweis. Ein erfolgreicher Rust-Build ist kein „disk safe“-Nachweis. Ein QEMU-Boot ist kein Hardwaretest. Eine Mock-Fake-Device-Datei ist kein echter Festplattenzugriff. Eine Ansicht ist keine Screenreader-Verifikation.
+
+## Nova-Produktauftrag / Nova product objective
+
+The intended Nova installer is a minimal installer-only ISO. It starts UEFI or Legacy-BIOS, presents welcome, locale, keyboard, region/timezone, network/offline, accessibility, hardware inventory, disk discovery, partition planning, encryption, user setup, summary, confirmation and install. It has no general live desktop goal. The target is PinkStarOS on a Debian 13 Trixie base for amd64 first, with future architectures after real demand and testing. No multiarch release is justified by repository description alone.
+
+Der Installer soll ein überprüfbares Zielsystem schreiben. Das Zielsystem erhält eine PinkStarOS-Identität in `/etc/os-release`, behält Debian-Kompatibilität und APT/dpkg. Der Desktop wird erst im Zielsystem aktiviert. Orbit-Greeter und Orbit dürfen nicht als normale konkurrierende Displaymanager mit gdm/sddm/lightdm aktiv werden. TTY und Recovery müssen erhalten bleiben. Browserwahl erfolgt offline oder über signierte Paketquellen; kein Store, kein Office-Zwang und kein Account-Zwang sind vorgesehen.
+
+Nova ist kein normaler Live-Desktop. Ein grafischer Prozess darf keine privilegierten `/dev`-Operationen direkt ausführen. Der UI-Prozess kommuniziert mit einem privilegierten Backend über ein versioniertes, authentiﬁziertes IPC mit festen Methoden. Das Backend prüft Device-ID erneut, validiert den Plan, verlangt einen Confirm-Nonce und führt nur erlaubte Operationen aus. Es darf keine beliebigen Shell-Kommandos aus UI-Strings ausführen.
+
+## Installer-Flow als ausführbarer Zustandsplan
+
+Der Implementierungsflow ist in folgenden Zustandsknoten zu modellieren:
+
+- `BOOTED`: Medium läuft, Firmwaremodus bekannt oder unknown.
+- `CAPABILITY_CHECK`: RAM, CPU, GPU, Firmware, storage, network and tool availability.
+- `WELCOME`: Purpose and explicit destructive-operation warning.
+- `LOCALE`: German/English UI selection and target locale.
+- `KEYBOARD`: Layout and variant, real typing test.
+- `REGION`: timezone and UTC/RTC/Dualboot notice.
+- `NETWORK`: optional network, offline mode, captive portal.
+- `ACCESSIBILITY`: contrast, scale, text, OSK and motion.
+- `HARDWARE_CHECK`: inventory and clear unsupported/unknown status.
+- `DISK_DISCOVERY`: read-only device graph and boot medium exclusion.
+- `PLAN_EDIT`: typed partition and boot plan.
+- `SECRET_COLLECTION`: opaque secret IDs and protected passphrase entry.
+- `PLAN_REVIEW`: plan freeze, hash and exact destructive summary.
+- `CONFIRM`: nonce and explicit target confirmation.
+- `PREFLIGHT`: re-read devices and verify plan generation.
+- `COMMIT`: partition and format operations, mutation journal begins.
+- `ROOTFS`: extract or install verified packages.
+- `IDENTITY`: user, hostname, locale and network configuration.
+- `BOOTLOADER`: GRUB/ESP/BIOS configuration and initramfs.
+- `VERIFY`: target identity, fstab/crypttab, package db and boot config.
+- `COMPLETE`: cleanup, medium-removal notice and reboot.
+- `RECOVERABLE_ERROR`: retryable error with mutation state.
+- `FATAL_ERROR`: no safe action until recovery and known cleanup.
+- `UNMOUNTING`: close maps and unmount only known target stages.
+- `REBOOT_PENDING`: no reboot until cleanup or unresolved-state disclosure.
+
+Eine Zustandsmaschine darf nur erlaubte Transitionen ausführen. `DISK_DISCOVERY` darf keinen Write-Device öffnen. `PLAN_EDIT` darf keine Blockdaten verändern. `PLAN_REVIEW` darf einen Plan einfrieren. `CONFIRM` darf einen Nonce und Planhash binden. `PREFLIGHT` darf keinen Mount oder Format durchführen. `COMMIT` darf erst danach beginnen. `COMPLETE` darf keine Bootfähigkeit behaupten, wenn keine Bootloader-/Target-Verifikation besteht. Bei Prozessabbruch wird das Persisted-Journal ausgewertet; kein UI-Process darf aus dem Verschwinden des Backends auf Erfolg schließen.
+
+## UI-/Backend-Architektur
+
+The UI should be a retained application, with a generation-bearing widget arena as seen in Orbit Kit. It builds a logical layout independent of hardware scale, routes backend-independent events and paints damaged rectangles. The Wayland backend is optional. The UI may use text and SVG assets from Orbit Kit, but no dependency becomes release-ready without an API pin and license review. The normal UI process must not open raw block devices or construct privileged commands.
+
+The proposed backend is a small privileged Rust service. It exposes capability discovery, read-only inspection, session creation, plan validation, secret setting, confirmation, preflight, apply, cleanup and journal export. It may use polkit or a Unix socket. If a Unix socket is chosen, it must authenticate peer UID/PID, enforce peer credentials, frame length limits and API version. A D-Bus implementation is also possible but should not be mixed with a socket implementation without a protocol decision.
+
+Ein future Kosmos process topology:
+
+```text
+kosmos-ui
+  -> kosmos-common IPC types
+  -> kosmos-backend
+       -> kosmos-disks
+       -> kosmos-rootfs
+       -> kosmos-boot
+       -> kosmos-network
+       -> kosmos-audit
+```
+
+This topology is planned and absent. `kosmos-ui` must not depend on production disk code. `kosmos-backend` may depend on disk/rootfs/boot modules but must not parse UI widgets or arbitrary markup. `kosmos-disks` wraps libblockdev/parted/cryptsetup/mkfs/mount tools. `kosmos-rootfs` accepts a frozen package/rootfs manifest. `kosmos-boot` configures GRUB/initramfs and verifies target paths. `kosmos-audit` stores structured redacted records.
+
+## IPC contract, proposed only
+
+`kosmos-ipc/v1` is a proposed versioned contract. A transport should use fixed framing and a maximum frame size. JSON can be used for diagnostics; CBOR or a Rust schema can be used for production. The contract must choose one canonical encoding. A mixed free-form protocol is not acceptable. Methods include:
+
+- `hello`: negotiate protocol and capabilities.
+- `begin_session`: return random session ID and transaction nonce.
+- `get_capabilities`: return supported inspect/mutate/UEFI/BIOS/filesystem features.
+- `get_device_graph`: return only read-only, typed block data.
+- `create_plan`: validate a typed plan and return plan hash.
+- `set_secret`: set a secret by purpose and random secret ID.
+- `clear_secrets`: clear secret memory.
+- `preflight`: re-read live devices and verify plan generation.
+- `confirm_plan`: bind nonce, plan hash and session.
+- `apply_plan`: execute allowlisted backend operations.
+- `cancel`: stop only if the state machine allows.
+- `cleanup`: unmount and close known maps.
+- `get_state`: return machine state and journal sequence.
+- `export_journal`: return redacted export categories.
+
+Each mutating method requires session ID, plan hash, device generation and confirmation nonce. Read-only methods may be authorized to the UI peer. Unknown methods, unknown protocol versions, stale generations and wrong peers are denied. The UI does not receive secret values after `set_secret` returns. Plaintext must not appear in events or JSON logs.
+
+Events are sequenced: `phase_changed`, `step_started`, `progress_changed`, `step_completed`, `step_failed`, `device_changed`, `cleanup_started`, `cleanup_completed`, `backend_heartbeat` and `journal_written`. Progress may be byte progress or completed-step progress only. It must not fabricate percentages. A reconnect asks for current state and journal; it never assumes success.
+
+## Geräteerkennung und Datenträgerlayout
+
+Device discovery should read structured `/sys`, libblockdev or lsblk-style structured data. It reports disk model, transport, size, partition table, mount state, filesystem, LUKS state, ESP state, boot medium evidence and SMART availability. Serial numbers are local-only and redacted from default logs. The boot medium is excluded by mount/partition evidence and must never be included in a target set. A USB disk is not silently accepted if it may be the install medium.
+
+The plan separates partition-table replacement, partition creation, formatting, encryption, mount and bootloader target. It does not send `wipefs`, `mkfs`, `cryptsetup`, `mount` or GRUB commands as strings. The backend receives typed operations and maps them to allowlisted wrappers. Before first mutation, it reopens devices and validates stable identity. During mutation, the journal records operation, target, result and mutation status.
+
+A default erase/ext4 layout may be:
+
+- GPT partition table.
+- EFI System Partition of a policy-sized size.
+- Optional BIOS Boot Partition for GPT/BIOS fallback.
+- Root partition with ext4 or optional Btrfs.
+- Optional swap partition or swapfile only after policy choice.
+- LUKS2 root optional.
+
+This layout is a proposal, not source implementation. The target filesystem and subvolume scheme must be frozen in the manifest and tested. Btrfs does not imply atomic APT rollback or snapshot rollback. Existing ESPs are reused if their filesystem and target are unambiguous. Formatting an existing ESP is an explicit destructive action. Windows/BitLocker/hibernated NTFS volumes are detected and never resized without a proven, safe path.
+
+The commit sequence is revalidate, unmount planned targets, close stale maps, partition, format, open LUKS, mount, install rootfs, write identity/config, install kernel/initramfs, install GRUB, verify, unmount and reboot. Every sequence boundary is journaled. Once a step mutates disk, a failure message says disk may have changed and does not claim rollback. Cleanup closes mounts/maps but does not restore partitions.
+
+## Boot-/Discoveryanforderungen
+
+UEFI and BIOS are both first-milestone test targets. UEFI checks ESP discovery, signed boot assets where supported, GRUB executable and fallback entry. Secure Boot support is not complete unless the exact ISO and firmware chain are tested and keys/documentation are valid. Legacy-BIOS uses a BIOS Boot Partition or MBR setup and text fallback. An unsupported graphics boot must fall back to readable text, never a dead splash.
+
+The target boot mode is taken from live firmware detection or tests, not UI assumptions. Mixed dual boot is not enabled until existing ESP and OS detection are proven. Hibernated NTFS and BitLocker states block destructive resize. GRUB configuration must preserve existing Debian packages and use the target UUID/PARTUUID. `/etc/fstab` and `/etc/crypttab` must match real partitions. LUKS prompt visibility is P0. If prompt rendering fails, text prompt fallback must appear.
+
+Perihel is a roadmap project for GRUB theme and Rust boot splash. Sputnik-Bootmanager is currently a public placeholder. A splash is never allowed to obscure LUKS. There is no public Kosmos boot implementation today. Perihel may be integrated later after a DRM/KMS/TTY fallback and Secure Boot review. Until then a normal Debian text/GRUB boot is safer than a dependency on an unfinished splash.
+
+## Boot-Disk and medium edge cases
+
+For a USB medium, the backend must identify mount source, sysfs and udev evidence. If evidence conflicts, it must disable destructive selection rather than guess. NVMe/SATA/USB/virtio disks use typed fields. A disk disconnection is revalidated; stale generation denies plan apply. A disk may change size or partition metadata after discovery; no UI state can override this.
+
+Existing partition labels and filesystem signatures are data, not assumed OS names. OS detection can show generic “Windows”, “Linux” or “Unknown”, but not claim bootability. A Windows hibernation state or hibernation partition is a warning, not a permission. A blank GPT with existing ESP but no root is a valid repair scenario only after a separate feature is implemented; MVP must block ambiguous plans.
+
+## Offline and network behavior
+
+Offline installation uses an embedded or cached rootfs/package manifest. Preflight verifies package completeness, base snapshot and signatures before mutation. Missing browser packages make browser choice unavailable, not a failed network download. No MoritzLabs DNS or NTP service is mandatory. Network failure cannot block offline disk work.
+
+Network mode supports DHCP, IPv4/IPv6 fallback, manual DNS and proxy only if implemented. Captive portal is a restricted network state. 802.1X and credentials require explicit certificate, identity and secret handling. No secret is in the plan or journal. A network download requires HTTPS, checksum and repository/signature verification. GitHub is only a source/release platform in the roadmap and not a final trust anchor for package updates.
+
+If a mirror or package signature fails, the installer stops rootfs import. It must not install a package with a successful HTTP download only. If the ISO is corrupt, boot or preflight checksum/signature stops first. A CDN outage must not change the target security sources. Debian Security sources remain usable separately if Nebel is unavailable.
+
+## Locale, keyboard and timezone
+
+DE/EN is a P0 UI requirement. The UI catalog must include welcome, labels, tooltips, errors, summaries, progress and help. The target locale is separate from UI locale. The keyboard page tests layouts and variants. It records XKB layout and variant. Region sets timezone and optional RTC behavior. Windows dualboot RTC warning is informational and not automatic.
+
+Locale fallback must not switch silently from a selected language without a clear notice. Unknown locale values are rejected. UTF-8 is preferred. Fonts include Moritz Fonts only under a resolved license and package decision. Noto/DejaVu remain fallback. CJK, Emoji and RTL rendering, if unavailable, must remain readable and must not block base installation. The target manpages/help can be bilingual but docs must not claim complete language coverage until catalog tests pass.
+
+## Accessibility executable requirements
+
+Keyboard-only operation, Tab/Shift-Tab, visible focus, Enter/Space activation, Escape cancellation, mnemonics and menu key are P0 for installer controls. Pointer-only drag-and-drop is never required for disk operations. All controls require accessible names or visible text. Status uses text and icons, not only pink/green/red color.
+
+Visible focus should survive scaling and software rendering. Focus rings remain visible in 100%, 125%, 150%, 200% and test 400% scale. Text sizing, high contrast, OSK/touch and reduced motion can be implemented as explicit preferences. Screenreader support remains `[nicht verifiziert]` until a real or recorded AT environment passes. The public Orbit Kit has focus-visible and speech hooks, but that source capability is not evidence for Kosmos.
+
+Accessibility test automation compares keyboard navigation, label completeness and focus traversal. Manual tests use GNOME Orca or another available screen reader only in an approved test environment. The live installer must expose progress and error announcements without flooding. A low-resolution software-rendered QEMU is a layout test, not a screenreader test.
+
+## Threat model and mitigations
+
+Assets: block contents, ESP, existing OS, encryption passphrases, user passwords, recovery keys, Wi-Fi secrets, proxy credentials, signing keys, package metadata, ISO, device inventory, journal and target rootfs. Adversaries: malicious UI peer, malicious USB, compromised mirror, compromised package metadata, stale disk state, rogue process, social engineering and accidental power loss.
+
+Threat 1: UI-to-backend command injection. Mitigation: no shell string, peer auth, fixed schema and allowlisted operations. Threat 2: stale/different disk. Mitigation: reopen, stable identity, device generation, plan hash and no mutation on mismatch. Threat 3: wrong confirmation. Mitigation: nonce tied to session and hash, repeat target summary and final confirmation. Threat 4: secrets in logs. Mitigation: opaque secret ID, no plaintext, redaction tests and core-dump policy.
+
+Threat 5: malicious mirror. Mitigation: signature, checksum and keyring. TLS alone is not enough. Threat 6: corrupted ISO. Mitigation: signed manifest or checksum at distribution and boot. Threat 7: symlink/mount races. Mitigation: controlled staging root, revalidate mount, no arbitrary destinations and TOCTOU audit. Threat 8: process crash. Mitigation: append journal, mutation state and no guessed rollback. Threat 9: hostile file names. Mitigation: no shell interpolation and fixed package/file validators. Threat 10: key revocation. Mitigation: keyring/rotation workflow and repository backup.
+
+Out of scope for the first proof: compromised firmware/kernel, nation-state supply-chain, and physical tampering on a stolen machine. They remain risk review topics. No threat result may be marked verified until adversarial tests exist. Threat documentation is not a security certification.
+
+## Privacy and secrets
+
+Kosmos does not need a MoritzLabs account and does not plan telemetry for MVP. It does not send disk serial numbers or device inventory automatically. Locale, timezone and keyboard stay local. Wi-Fi credentials remain in NetworkManager or a protected helper. Optional diagnostics are exported only after explicit selection and preview.
+
+Secret classes include disk encryption passphrase, recovery key, target user password, Wi-Fi password, 802.1X credentials and optional proxy credentials. Signing keys are build-system only and must never be in the ISO or repo. The backend stores plaintext only through a random secret ID and clears it after use or crash. The plan stores a secret purpose/ID, not plaintext.
+
+Journal export contains event sequence, phase, step, stable error code, mutation flag, tool exit code and redacted device type/identity. It removes secrets and full serial numbers by default. The export UI names categories and lets the user cancel. Redaction tests feed password-like strings and assert absence. Core dumps containing secrets are disabled or protected.
+
+## Package and manifest decisions
+
+The roadmap proposes `pinkstaros-base`, `pinkstaros-release`, `pinkstaros-defaults`, `pinkstaros-archive-keyring`, `pinkstaros-apt-config`, `pinkstaros-desktop`, `pinkstaros-minimal` and `pinkstaros-standard`. These are proposed package names, not implemented Kosmos package evidence. Package names require Debian Policy review, conflict/replaces analysis and install/upgrade/remove/purge tests.
+
+APT remains package resolver and dpkg remains local package/database tool. Apsis is future CLI and Nebel is future signed apt infrastructure. PinkPkg and Eclipse are public placeholders. Until source appears, no package manager or repository code may be claimed in Kosmos. Debian 13 Trixie is the first basis. Debian 14 work waits for stable Debian 14 and tested migration.
+
+The release manifest is a planned machine-readable file. It contains release name, architecture, Debian snapshot/codename, commit/tag, ISO hash, signature, package names/versions, build date, toolchain, licenses/SBOM and support status. It never contains signing secrets. Package entries contain upstream source, commit/tag, architecture, SHA256, license, build recipe and signing key. Browser redistribution and Tor/Chrome/Chromium/Firefox license terms need separate reviews.
+
+## ISO build requirements
+
+The ISO build uses a pinned Debian 13 build VM/container, pinned Rust toolchain and Cargo.lock, exact package snapshot, minimal installer rootfs, Kosmos UI/backend binaries, bootloader files and license notices. It is hybrid for USB/ISO boot. It includes UEFI and BIOS entries and a text fallback. It never exposes a normal Live desktop as the default product.
+
+The build produces `candidate.iso`, `SHA256SUMS`, detached signature or signed manifest, manifest.json, SBOM and known-issues/license inventory. The signing key is outside build workers. Build CI only reaches a separate signing system after review. A stable release links exact hash and commit. Rebuild reproducibility is tested in the same pinned environment; a hash difference is documented or fixed, not ignored.
+
+Before publication, validate ISO boot in UEFI and BIOS QEMU, offline install, target reboot, package source, target `/etc/os-release`, LUKS prompt, multiple disk behavior and USB-medium exclusion. A release candidate is not stable. A stable channel is published only after review and hardware gate status.
+
+## Fake device test contract
+
+A fake backend has deterministic disks, partitions, ESP, LUKS, mount state, SMART state and failure injection. It never maps to `/dev` or calls system tools. Disk scenarios include blank, GPT existing, MBR existing, multiple disks, USB medium, LUKS, Btrfs, ext4, full disk, disappearing disk, stale device, corrupt partition table, hibernated NTFS and BitLocker marker.
+
+Network fakes provide DHCP, no link, IPv6-only, DNS failure, captive portal, proxy, 802.1X failure and mirror signature failure. Package fakes provide complete, missing, corrupt, expired and signed metadata. Boot fakes provide UEFI, BIOS, missing ESP, corrupt config, missing GRUB and hidden LUKS prompt. IPC fakes provide wrong peer, wrong nonce, stale generation, malformed frame, reconnect and timeout.
+
+Every fake test records fake manifest, seed and injected event. A fake success cannot be cited as real disk safety or real hardware support. Fake tests are first, loop-device tests second, QEMU third and physical hardware gates last.
+
+## QEMU acceptance matrix
+
+| ID | Firmware | Disk | Filesystem/Encryption | Network | Required outcome |
+|---|---|---|---|---|---|
+| Q-001 | UEFI | blank 64 GiB | ext4/no LUKS | offline | target boot/login first pass |
+| Q-002 | UEFI | blank 64 GiB | ext4/LUKS2 | offline | LUKS prompt visible, boot/login |
+| Q-003 | UEFI | blank 64 GiB | Btrfs optional | offline | subvolume/fstab/boot pass |
+| Q-004 | UEFI | 2 disks | ext4 | offline | selected disk changed only |
+| Q-005 | UEFI | USB medium + target | ext4 | offline | medium excluded |
+| Q-005 | UEFI | existing ESP | preserve ESP | network | ESP reused/no format |
+| Q-007 | UEFI | full disk | ext4 | offline | mutation status and cleanup |
+| Q-008 | UEFI | disappearing disk | ext4 | offline | stale/ambiguous failure |
+| Q-009 | BIOS | blank 64 GiB | ext4 | offline | BIOS boot/text fallback |
+| Q-010 | BIOS | 2 disks | ext4 | network | target boot and no surprise disk |
+| Q-011 | UEFI | LUKS wrong pass | LUKS2 | offline | no secret log, retry/failure |
+| Q-012 | UEFI | corrupt package | ext4 | network | abort, no false rootfs success |
+| Q-013 | UEFI | expired key | ext4 | network | key failure and support state |
+| Q-014 | UEFI | captive portal | ext4 | network | restricted network clear |
+| Q-015 | UEFI | no network/DNS | ext4 | offline | core installer completes |
+| Q-016 | UEFI | low memory | ext4 | offline | clear memory warning/fallback |
+| Q-017 | UEFI | 2 monitors | ext4 | offline | primary/safe popup bounds |
+| Q-018 | UEFI | 400% scale/HiDPI | ext4 | offline | no clipped controls |
+| Q-019 | UEFI | touch-only | ext4 | offline | all mandatory controls reachable |
+| Q-020 | UEFI | power-loss simulation | ext4 | offline | ambiguous mutation, no false rollback |
+
+Rows are proposals. No row is PASS until command, log, journal, target disk graph and reboot evidence exist. A `SKIP` must name a missing dependency. `FAIL` is preserved even if UI displays a friendly message. Virtual support does not imply physical support.
+
+Example UEFI command scaffold is infrastructure code, not proof:
+
+```bash
+qemu-system-x86_64 \
+  -machine q35,accel=kvm:tcg \
+  -m 4096 -smp 2 \
+  -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE.fd \
+  -drive if=virtio,format=qcow2,file=target.qcow2 \
+  -cdrom candidate.iso \
+  -boot d
+```
+
+The actual firmware paths and no-KVM fallback must be pinned in a test manifest. `/dev` block devices must be denied in test scripts. A test runner must not accept a host disk path or boot target. The final row links target image hash, journal hash, installer log, kernel log and reboot result.
+
+## Hardware gates
+
+Hardware gates are P0 or P1 and are only CLOSED with exact machine, firmware, BIOS/UEFI, GPU, storage, network and date. P0: Intel iGPU, AMD iGPU, NVMe, SATA/USB, UEFI Secure Boot enabled/disabled, Legacy-BIOS where available, WLAN, Ethernet, suspend/resume, audio and at least one HiDPI display. P1: touch, stylus, round touchpad, external monitor, Miracast, 802.1X, BT, printer, scanner, Android MTP, hybrid GPU and older laptop.
+
+No claim of “supports NVIDIA” is allowed solely from Mesa or proprietary package availability. Nouveau/proprietary support is separate. Firmware and proprietary drivers require license, secure boot and rollback evidence. A secure boot environment must not be disabled as a workaround for unverified logo or boot splash code.
+
+## Observability and recovery
+
+Every installer state writes a monotonic sequence, UTC timestamp, phase, step, component, stable result, mutation flag and retryable flag. Tool stderr/stdout is redacted before export. The system never logs passphrases or recovery keys. `journal_written` indicates only that a record is on stable storage, not that disk mutation succeeded.
+
+A recoverable error includes last successful step and known cleanup. A fatal error includes known mutation or unknown mutation, affected target and safe next action. A process restart first reads journal and queries live state; it does not infer success from journal absence. Recovery exports logs only after explicit consent and redaction preview.
+
+Umbra is the planned recovery/backup product but is not public implementation evidence. GRUB recovery, older kernel and text/TTY fallback remain until Umbra exists. The Kosmos MVP must provide at least a readable message, log export, safe unmount/cleanup and reboot/medium-removal instructions. It must not claim atomic rollback.
+
+## Update and release upgrade decisions
+
+Kosmos is an installer, not an in-place updater. Target updates use Debian and future Nebel/Apsis infrastructure. No public implementation exists for Nebel, Apsis or PinkPkg. Apsis is proposed to be a thin apt/dpkg-compatible CLI. Nebel is proposed to publish signed apt metadata and packages. Neither repo placeholder is a package updater.
+
+The target update path must use Debian Security sources and a signed PinkStarOS repository only after keyring/apt config exists. Unattended upgrades are not enabled automatically until policy and Origin constraints are reviewed. A release upgrade requires backup, storage, foreign source, package conflict and migration preflight. Debian 13 -> 14 is only after Debian 14 and tested migration; a `sed` source edit is not acceptable.
+
+## Acceptance criteria for a first release
+
+P0 acceptance is met only when: blank UEFI install boots to target; blank BIOS install boots through text/GRUB fallback; offline install succeeds without network; no selected disk is accidentally modified; USB medium is excluded; multiple disks leave other disks intact; LUKS2 prompt and boot work; existing ESP is preserved or explicitly formatted; user setup has no secret log; target `/etc/os-release` and apt sources are correct; reboot reaches Orbit/Greeter or documented TTY fallback; failure records mutation and cleanup; DE/EN and keyboard operation work; and logs redact secrets.
+
+P1 acceptance includes Btrfs, dual-boot evidence, 802.1X, Wi-Fi, 24h Orbit run, real GPU and monitor hotplug, touch, firmware, recovery, backup and accessibility. P1 items do not block MVP unless a P0 release promise depends on them. Any untested hardware or feature remains documented unknown.
+
+## Repository structure implementation proposal
+
+```text
+kosmos/
+├── Cargo.toml
+├── rust-toolchain.toml
+├── Cargo.lock
+├── deny.toml
+├── README.md
+├── LICENSE or approved SPDX decision
+├── docs/
+├── crates/
+│   ├── kosmos-common/
+│   ├── kosmos-ui/
+│   ├── kosmos-backend/
+│   ├── kosmos-disks/
+│   ├── kosmos-rootfs/
+│   ├── kosmos-boot/
+│   ├── kosmos-network/
+│   ├── kosmos-audit/
+│   └── kosmos-testkit/
+├── iso/
+├── manifests/
+├── policy/
+└── tests/
+    ├── unit/
+    ├── integration/
+    ├── fake-devices/
+    ├── qemu/
+    └── hardware/
+```
+
+This structure is planned, not the current repo. A crate should be introduced only for a real module boundary and license decision. `kosmos-ui` does not depend on production disk operations. `kosmos-backend` owns privileged operations. `kosmos-testkit` cannot reach `/dev` and is denied in production binaries. `kosmos-common` has plan, state, IPC and stable error types.
+
+## Executable implementation milestones
+
+**M0 — Public truth and tooling.** Replace placeholder README with status and links, add license decision, CI and pinned toolchain. Close only after source and commit evidence.
+
+**M1 — Common model and fake backend.** Implement plan/state/IPC types, fake disks/networks/boot and journal/redaction. Run unit tests. No real `/dev` access. Close with stale generation, wrong nonce, wrong peer and secret leakage tests.
+
+**M2 — Headless UI.** Implement retained pages and Orbit-Kit reuse only after legal/API gate. Run no-default-features and keyboard/focus tests. No real mutation.
+
+**M3 — Read-only discovery.** Implement a real read-only device graph under a feature gate. Test in QEMU. Close only when disk graph and boot-medium exclusion agree.
+
+**M4 — Plan and dry-run.** Implement plan hash and preflight. Run fake and loop/QEMU devices. Close only when confirmation and stale-plan rejection pass.
+
+**M5 — Ext4/UEFI MVP.** Implement GPT/ESP/ext4, rootfs and GRUB in a separate integration. QEMU UEFI acceptance passes. This is internal, not stable.
+
+**M6 — BIOS/LUKS/offline.** Implement BIOS fallback and LUKS2. Test offline cache and prompt. Close with hidden-prompt negative test and no secret log.
+
+**M7 — First hardware.** Record exact hardware and run approved gates. Close hardware item per item.
+
+**M8 — Release candidate.** Build signed ISO, manifest, SBOM and known issues. Run matrix and hardware gates.
+
+**M9 — Stable.** Publish only after review and exact artifact hash. Document support and residual risk.
+
+## Planned backlog
+
+P0 backlog: repository truth; license decision; workspace/toolchain; state machine; IPC/auth; fake devices; device discovery; plan validation; partition/layout; LUKS; rootfs; locale/user setup; GRUB/UEFI/BIOS; offline cache; ISO/signature; journal/redaction; QEMU; hardware gates; recovery and final acceptance.
+
+P1 backlog: Btrfs subvolumes; tested dual boot; 802.1X; Wi-Fi; browser choice; Aurora; Umbra; Perihel; Zenit; Nebel/Apsis; Parallax; MoritzEdit-Neo integration. P2 backlog: live captions, terminal graphics protocol features and optional app-store-like catalog, explicitly excluded from MVP.
+
+Every backlog item needs owner, source commit, test, license, privacy, threat, documentation and rollback/recovery result. A closed item has public or internal evidence. An optional item does not consume P0 release time unless it is a documented P0 blocker.
+
+## Future components and public placeholder boundaries
+
+Daybreak/Aurora: planned first-run setup. Public Daybreak is a placeholder. Aurora is a roadmap proposal. No account or cloud is required.
+
+Umbra: planned recovery/backup. Public Sanctuary is a placeholder. No disk delete or rollback is automatic.
+
+Perihel: planned GRUB theme/bootsplash. Public Sputnik-Bootmanager is a placeholder. Text fallback and LUKS prompt are required.
+
+Zenit: planned hardware/firmware integration. Public Zenit is a placeholder. Drivers and firmware remain after hardware review.
+
+Nebel: planned package repository/signing infrastructure. Eclipse is a public placeholder. No package publishing is implied.
+
+Apsis: planned apt-compatible CLI. PinkPkg is a public placeholder. APT/dpkg remain current mechanisms.
+
+Parallax/StarSync: planned Android companion. StarSync is a public placeholder. It is not a Kosmos P0 dependency.
+
+MoritzEdit-Neo: public fork of MoritzEdit, not GUI implementation of Nova. MoritzEdit remains a public TUI/file manager. Neo use is optional and requires license/core integration review.
+
+## Edge-case and error acceptance
+
+No disk, full disk, wrong disk, disappearing disk, stale plan, multiple ESP, hibernated NTFS, BitLocker, corrupt partition table, missing ESP, full ESP, LUKS passphrase failure, crypttab mismatch, initramfs failure, GRUB failure, network outage, DNS failure, expired key, corrupt package, missing font, malformed locale, small window, dual monitor, HiDPI, OSK, screenreader, UI crash, backend crash, socket reconnect, power loss and USB reconnect are explicit edge classes.
+
+For each edge class the UI reports actual state. `mutated=false`, `mutated=true` or `mutated=unknown` is mandatory. `cleanup_required=true` means mounts/maps remain open or state is unsafe. `retryable=false` means no blind retry. A success summary cannot hide a warning or ambiguous state. No false rollback is allowed. If a partition operation may have changed state, the UI says disk may have changed.
+
+## Exact classification at audit time
+
+- Kosmos repository: public placeholder; no license/source/build/release.
+- Nova: roadmap name and planned installer; no public implementation in Kosmos snapshot.
+- PinkStarOS: private repository; branding/fonts public in repository state, roadmap planning not implementation.
+- Orbit: public Rust desktop code, 1.0.0 described; hardware verification incomplete.
+- Orbit Kit: public source, CPU rendering with tiny-skia/cosmic-text/resvg, retained tree, optional Wayland, `publish=false`; license/API verify open.
+- PinkPkg: public placeholder; no package manager implementation.
+- Eclipse: public placeholder; no signed repository implementation.
+- Sputnik-Bootmanager: public placeholder; no boot implementation.
+- Sanctuary: public placeholder; no recovery implementation.
+- Zenit: public placeholder; no hardware implementation.
+- Daybreak: public placeholder; no first-run implementation.
+- StarSync: public placeholder; no Android implementation.
+- Nebel/Apsis/Aurora/Umbra/Perihel/Zenit/Parallax: roadmap proposals; no public Kosmos implementation evidence.
+
+## Closing implementation gate
+
+The next change to `Kosmos` must be a truthful repository change: README/status, license decision or source/manifest commit. It must not add a fake banner or call a roadmap stable. Any implementation milestone requires source commit, build manifest, test environment and result. Stable status requires signed ISO, QEMU matrix, first hardware gates, license inventory and security review. Until then, this addendum and the rest of the document remain specifications and audit evidence.
