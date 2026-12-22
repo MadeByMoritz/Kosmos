@@ -1,0 +1,4 @@
+# The version of PinkStarOS this medium is. It names the ISO
+# (PinkStarOS-<version>-amd64.iso) and is raised with every release of
+# PinkStarOS, also when Kosmos itself stays the same.
+1.0.1

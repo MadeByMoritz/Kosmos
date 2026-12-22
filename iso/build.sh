@@ -246,8 +246,13 @@ stage_live() {
 
 # medium.json and the checksums the installer looks at, the boot loaders, the ISO.
 stage_image() {
-	local tree=$WORK/tree tmp=$WORK/img version theme fonts f
+	local tree=$WORK/tree tmp=$WORK/img version release theme fonts f
 	version=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
+	# The file of the medium carries the version of PinkStarOS in its name.
+	release=$(list manifests/release)
+	case $release in
+	'' | *[!0-9A-Za-z.~+-]* | *' '*) echo "build.sh: manifests/release has no usable version: '$release'" >&2; return 1 ;;
+	esac
 	rm -rf "$tmp" "$tree/boot" "$tree/EFI" "$tree/.disk"; mkdir -p "$tmp" "$tree/boot/grub" "$tree/.disk" "$WORK/out"
 	python3 -I - "$WORK/plan" "$tree/pool/Packages" "$version" >"$tree/kosmos/medium.json" <<-'EOF'
 		import json, pathlib, sys
@@ -264,7 +269,7 @@ stage_image() {
 		json.dump({"version": version, "bundled": ids, "sizes": sizes}, sys.stdout, indent=1)
 	EOF
 	(cd "$tree" && find live/base.squashfs pool kosmos -type f ! -name SHA256SUMS | sort | xargs -d '\n' sha256sum >kosmos/SHA256SUMS)
-	echo "PinkStarOS $version (Kosmos)" >"$tree/.disk/info"
+	echo "PinkStarOS $release (Kosmos $version)" >"$tree/.disk/info"
 
 	rm -rf "$WORK/sputnik"; dpkg-deb -x "$WORK"/repo/sputnik-grub_*_all.deb "$WORK/sputnik"
 	theme=$WORK/sputnik/usr/share/sputnik-bootmanager/1080p
@@ -288,7 +293,7 @@ stage_image() {
 	mcopy -i "$tmp/esp.img" iso/boot/early.cfg ::EFI/debian/grub.cfg
 	mcopy -i "$tmp/esp.img" iso/boot/early.cfg ::boot/grub/grub.cfg
 
-	f=$WORK/out/PinkStarOS-amd64.iso
+	f=$WORK/out/PinkStarOS-$release-amd64.iso
 	xorriso -as mkisofs -quiet -V PinkStarOS -R -J -joliet-long -o "$f" \
 		--grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img -partition_offset 16 \
 		-b boot/grub/bios.img -no-emul-boot -boot-load-size 4 -boot-info-table --grub2-boot-info \

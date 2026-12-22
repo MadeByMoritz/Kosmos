@@ -11,11 +11,11 @@ python3 iso/builder.py build
 python3 iso/builder.py down
 ```
 
-Die ISO liegt danach mit Prüfsumme in `dist/`. Fertige Schritte werden beim nächsten Mal übersprungen. `ZSTD=3` packt schneller und größer, gut für Tests.
+Die ISO liegt danach mit Prüfsumme in `dist/`. Sie heißt `PinkStarOS-<Version>-amd64.iso`; die Version von PinkStarOS steht in `manifests/release` und wird mit jedem Release angehoben, auch wenn Kosmos selbst unverändert bleibt. Fertige Schritte werden beim nächsten Mal übersprungen. `ZSTD=3` packt schneller und größer, gut für Tests.
 
 ### Versionen
 
-`manifests/components.tsv` legt die Pakete von PinkStarOS mit Version und Prüfsumme fest. `manifests/*.list` nennt die Debian-Pakete.
+`manifests/release` nennt die Version von PinkStarOS. `manifests/components.tsv` legt die Pakete von PinkStarOS mit Version und Prüfsumme fest. `manifests/*.list` nennt die Debian-Pakete.
 
 ## Testen
 
@@ -23,7 +23,7 @@ Die ISO liegt danach mit Prüfsumme in `dist/`. Fertige Schritte werden beim nä
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-python3 tests/install_test.py dist/PinkStarOS-amd64.iso
+python3 tests/install_test.py dist/PinkStarOS-1.0.1-amd64.iso
 ```
 
 Das letzte installiert in virtuellen Maschinen, startet das Ergebnis von den eigenen Laufwerken und prüft es über SSH. Einzelne Fälle gehen mit ihrem Namen, etwa `zfs-uefi zfs-bios`.
