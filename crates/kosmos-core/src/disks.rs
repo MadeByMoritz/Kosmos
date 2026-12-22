@@ -4,6 +4,7 @@
 
 use std::fs;
 use std::io;
+use std::path::Path;
 use std::process::{Command, Stdio};
 
 use orbit_i18n::tr;
@@ -176,30 +177,50 @@ pub fn read() -> io::Result<Vec<Disk>> {
     if !out.status.success() {
         return Err(io::Error::other("lsblk failed"));
     }
-    let medium = medium_disk(&fs::read_to_string("/proc/self/mounts").unwrap_or_default());
-    parse(&out.stdout, medium.as_deref())
+    let medium = medium_devices(
+        &fs::read_to_string("/proc/self/mountinfo").unwrap_or_default(),
+        Path::new("/sys"),
+    );
+    parse(&out.stdout, &medium)
 }
 
-/// The kernel name the live medium is mounted from.
-fn medium_disk(mounts: &str) -> Option<String> {
-    let dev = mounts.lines().find_map(|l| {
-        let mut f = l.split(' ');
-        let (dev, at) = (f.next()?, f.next()?);
-        ["/run/live/medium", "/run/initramfs/live"]
-            .contains(&at)
-            .then(|| dev.to_owned())
-    })?;
-    Some(kernel_name(&dev))
-}
-
-/// `sdb1` for `/dev/sdb1`, and `dm-0` for `/dev/mapper/ventoy`: a medium
-/// started through Ventoy is a mapped device on top of the stick, and
-/// `lsblk` lists it below the stick under its kernel name.
-fn kernel_name(dev: &str) -> String {
-    fs::canonicalize(dev)
+/// The kernel names of everything the live medium rests on: the device it
+/// is mounted from and, where that is a mapped device, what lies below it.
+///
+/// Started through Ventoy, the medium is `/dev/mapper/ventoy`, a mapped
+/// device on the stick that has no entry in `/dev` and that `lsblk` does
+/// not show. Only the device numbers of the kernel lead from the mount to
+/// the stick, so that it is not offered as a place to install to.
+fn medium_devices(mountinfo: &str, sys: &Path) -> Vec<String> {
+    let Some(id) = mountinfo.lines().find_map(|l| {
+        let f: Vec<&str> = l.split(' ').collect();
+        (f.len() > 4 && ["/run/live/medium", "/run/initramfs/live"].contains(&f[4]))
+            .then(|| f[2].to_owned())
+    }) else {
+        return Vec::new();
+    };
+    let Some(name) = fs::read_link(sys.join("dev/block").join(&id))
         .ok()
-        .and_then(|real| Some(real.file_name()?.to_string_lossy().into_owned()))
-        .unwrap_or_else(|| dev.trim_start_matches("/dev/").to_owned())
+        .and_then(|l| Some(l.file_name()?.to_string_lossy().into_owned()))
+    else {
+        return Vec::new();
+    };
+    let mut names = vec![name];
+    let mut at = 0;
+    // A mapped device may rest on another one; none rests on itself.
+    while at < names.len() && names.len() < 16 {
+        let below = sys.join("class/block").join(&names[at]).join("slaves");
+        if let Ok(entries) = fs::read_dir(below) {
+            for e in entries.flatten() {
+                let n = e.file_name().to_string_lossy().into_owned();
+                if !names.contains(&n) {
+                    names.push(n);
+                }
+            }
+        }
+        at += 1;
+    }
+    names
 }
 
 fn text(v: &Value, key: &str) -> String {
@@ -248,7 +269,7 @@ fn has(v: &Value, kname: &str) -> bool {
             .is_some_and(|c| c.iter().any(|c| has(c, kname)))
 }
 
-fn parse(json: &[u8], medium: Option<&str>) -> io::Result<Vec<Disk>> {
+fn parse(json: &[u8], medium: &[String]) -> io::Result<Vec<Disk>> {
     let root: Value = serde_json::from_slice(json).map_err(io::Error::other)?;
     let none = Vec::new();
     let mut disks = Vec::new();
@@ -308,7 +329,7 @@ fn parse(json: &[u8], medium: Option<&str>) -> io::Result<Vec<Disk>> {
             read_only: flag(d, "ro"),
             sector,
             table: text(d, "pttype"),
-            medium: medium.is_some_and(|m| has(d, m)),
+            medium: medium.iter().any(|m| has(d, m)),
             busy: in_use(d),
             partitions,
             path,
@@ -335,31 +356,45 @@ mod tests {
      {"path":"/dev/sr0","kname":"sr0","type":"rom","size":5,"mountpoints":[null]}]}"#;
 
     fn disks() -> Vec<Disk> {
-        let m = medium_disk("/dev/sdb1 /run/live/medium iso9660 ro 0 0\n");
-        parse(LSBLK.as_bytes(), m.as_deref()).unwrap_or_default()
+        parse(LSBLK.as_bytes(), &["sdb1".to_owned()]).unwrap_or_default()
     }
 
-    /// Started through Ventoy, the medium is a mapped device on the stick.
+    /// Started through Ventoy, `lsblk` shows the stick as if nothing used
+    /// it; the way from the mount to the stick goes through `/sys`.
     #[test]
     fn a_medium_on_a_mapped_device_marks_its_stick() {
         let lsblk = r#"{"blockdevices":[
          {"path":"/dev/sda","kname":"sda","type":"disk","size":64000000000,"model":"Stick","serial":"V1","tran":"usb","rota":true,"rm":true,"ro":false,"log-sec":512,"pttype":"gpt","mountpoints":[null],
           "children":[
-           {"path":"/dev/sda1","kname":"sda1","type":"part","size":63900000000,"partn":1,"start":2048,"fstype":"exfat","label":"Ventoy","mountpoints":[null],
-            "children":[{"path":"/dev/mapper/ventoy","kname":"dm-0","type":"dm","size":1897996288,"fstype":"iso9660","mountpoints":["/run/live/medium"]}]},
+           {"path":"/dev/sda1","kname":"sda1","type":"part","size":63900000000,"partn":1,"start":2048,"fstype":"exfat","label":"Ventoy","mountpoints":[null]},
            {"path":"/dev/sda2","kname":"sda2","type":"part","size":33554432,"partn":2,"start":124800000,"fstype":"vfat","label":"VTOYEFI","mountpoints":[null]}]},
          {"path":"/dev/nvme0n1","kname":"nvme0n1","type":"disk","size":512000000000,"model":"SSD","serial":"N1","tran":"nvme","rota":false,"rm":false,"ro":false,"log-sec":512,"pttype":null,"mountpoints":[null]}]}"#;
-        let d = parse(lsblk.as_bytes(), Some("dm-0")).unwrap_or_default();
+        // The mapped device 253:0 is dm-0 and rests on the first partition.
+        let sys = std::env::temp_dir().join(format!("kosmos-sys-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&sys);
+        let made = fs::create_dir_all(sys.join("dev/block"))
+            .and_then(|()| fs::create_dir_all(sys.join("class/block/dm-0/slaves/sda1")))
+            .and_then(|()| {
+                std::os::unix::fs::symlink(
+                    "../../devices/virtual/block/dm-0",
+                    sys.join("dev/block/253:0"),
+                )
+            });
+        assert!(made.is_ok(), "{made:?}");
+        let mounts = "23 1 0:21 / /run rw - tmpfs tmpfs rw\n\
+            40 23 253:0 / /run/live/medium ro,noatime - iso9660 /dev/mapper/ventoy ro\n";
+        let medium = medium_devices(mounts, &sys);
+        let _ = fs::remove_dir_all(&sys);
+        assert_eq!(medium, ["dm-0", "sda1"]);
+
+        let d = parse(lsblk.as_bytes(), &medium).unwrap_or_default();
         assert_eq!(d.len(), 2);
         let stick = d.iter().find(|d| d.path == "/dev/sda");
         let disk = d.iter().find(|d| d.path == "/dev/nvme0n1");
         assert!(stick.is_some_and(|d| d.medium && d.blocked().is_some()));
         assert!(disk.is_some_and(|d| !d.medium && d.blocked().is_none()));
-        // A path that does not exist here keeps its name.
-        assert_eq!(
-            kernel_name("/dev/mapper/nothing-here"),
-            "mapper/nothing-here"
-        );
+        // Without the medium mounted nothing is marked.
+        assert!(medium_devices("23 1 0:21 / /run rw - tmpfs tmpfs rw\n", &sys).is_empty());
     }
 
     #[test]
