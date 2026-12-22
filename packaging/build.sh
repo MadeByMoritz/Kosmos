@@ -60,7 +60,7 @@ control "$p" "libc6 (>= 2.41), libgcc-s1, fdisk, dosfstools, e2fsprogs, squashfs
 	" Kosmos installs PinkStarOS from its medium: a graphical and a text
  interface without root rights, and the service that carries out the
  confirmed plan. It is meant for the installation medium only."
-sed -i '/^Homepage/i Recommends: orbit-compositor, orbit-fonts, zfsutils-linux, cryptsetup-bin, btrfs-progs, efibootmgr, network-manager' "$p/DEBIAN/control"
+sed -i '/^Homepage/i Recommends: orbit-compositor, orbit-fonts, zfsutils-linux, cryptsetup-bin, btrfs-progs, efibootmgr, network-manager, alsa-utils' "$p/DEBIAN/control"
 install -Dm755 "$bin/kosmosd" "$p/usr/sbin/kosmosd"
 install -Dm755 "$bin/kosmos-tui" "$p/usr/bin/kosmos-tui"
 install -Dm755 "$bin/kosmos-gui" "$p/usr/bin/kosmos-gui"

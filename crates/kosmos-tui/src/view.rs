@@ -267,6 +267,9 @@ impl View {
             if matches!(k, Key::Char('l' | 'L') | Key::F(2)) {
                 self.log = !self.log;
             }
+            if matches!(k, Key::Char('m' | 'M')) {
+                w.set_music(!w.music());
+            }
             return Act::Nothing;
         }
         if self.popup.is_some() {
@@ -871,7 +874,7 @@ impl View {
             return;
         }
         let t = if w.installing() {
-            tr("L Protokoll · F10 Anhalten")
+            tr("L Protokoll · M Musik · F10 Anhalten")
         } else if self.popup.is_some() {
             tr("↑ ↓ Wählen · Tippen sucht · Enter Übernehmen · Esc Zurück")
         } else {

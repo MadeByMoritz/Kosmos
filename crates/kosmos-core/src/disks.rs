@@ -189,7 +189,17 @@ fn medium_disk(mounts: &str) -> Option<String> {
             .contains(&at)
             .then(|| dev.to_owned())
     })?;
-    Some(dev.trim_start_matches("/dev/").to_owned())
+    Some(kernel_name(&dev))
+}
+
+/// `sdb1` for `/dev/sdb1`, and `dm-0` for `/dev/mapper/ventoy`: a medium
+/// started through Ventoy is a mapped device on top of the stick, and
+/// `lsblk` lists it below the stick under its kernel name.
+fn kernel_name(dev: &str) -> String {
+    fs::canonicalize(dev)
+        .ok()
+        .and_then(|real| Some(real.file_name()?.to_string_lossy().into_owned()))
+        .unwrap_or_else(|| dev.trim_start_matches("/dev/").to_owned())
 }
 
 fn text(v: &Value, key: &str) -> String {
@@ -327,6 +337,29 @@ mod tests {
     fn disks() -> Vec<Disk> {
         let m = medium_disk("/dev/sdb1 /run/live/medium iso9660 ro 0 0\n");
         parse(LSBLK.as_bytes(), m.as_deref()).unwrap_or_default()
+    }
+
+    /// Started through Ventoy, the medium is a mapped device on the stick.
+    #[test]
+    fn a_medium_on_a_mapped_device_marks_its_stick() {
+        let lsblk = r#"{"blockdevices":[
+         {"path":"/dev/sda","kname":"sda","type":"disk","size":64000000000,"model":"Stick","serial":"V1","tran":"usb","rota":true,"rm":true,"ro":false,"log-sec":512,"pttype":"gpt","mountpoints":[null],
+          "children":[
+           {"path":"/dev/sda1","kname":"sda1","type":"part","size":63900000000,"partn":1,"start":2048,"fstype":"exfat","label":"Ventoy","mountpoints":[null],
+            "children":[{"path":"/dev/mapper/ventoy","kname":"dm-0","type":"dm","size":1897996288,"fstype":"iso9660","mountpoints":["/run/live/medium"]}]},
+           {"path":"/dev/sda2","kname":"sda2","type":"part","size":33554432,"partn":2,"start":124800000,"fstype":"vfat","label":"VTOYEFI","mountpoints":[null]}]},
+         {"path":"/dev/nvme0n1","kname":"nvme0n1","type":"disk","size":512000000000,"model":"SSD","serial":"N1","tran":"nvme","rota":false,"rm":false,"ro":false,"log-sec":512,"pttype":null,"mountpoints":[null]}]}"#;
+        let d = parse(lsblk.as_bytes(), Some("dm-0")).unwrap_or_default();
+        assert_eq!(d.len(), 2);
+        let stick = d.iter().find(|d| d.path == "/dev/sda");
+        let disk = d.iter().find(|d| d.path == "/dev/nvme0n1");
+        assert!(stick.is_some_and(|d| d.medium && d.blocked().is_some()));
+        assert!(disk.is_some_and(|d| !d.medium && d.blocked().is_none()));
+        // A path that does not exist here keeps its name.
+        assert_eq!(
+            kernel_name("/dev/mapper/nothing-here"),
+            "mapper/nothing-here"
+        );
     }
 
     #[test]

@@ -222,7 +222,7 @@ stage_live() {
 	sed -i 's/^FONTFACE=.*/FONTFACE="Terminus"/; s/^FONTSIZE=.*/FONTSIZE="8x16"/; s/^CODESET=.*/CODESET="Lat15"/' "$ROOT/etc/default/console-setup"
 	echo 'FONT="kosmos16.psf.gz"' >>"$ROOT/etc/default/console-setup"
 	chroot "$ROOT" useradd --system --create-home --home-dir /home/kosmos --shell /bin/sh --user-group \
-		--groups video,input,render kosmos
+		--groups video,input,render,audio kosmos
 	chroot "$ROOT" systemctl enable kosmosd.service kosmos-session.service kosmos-serial.service NetworkManager.service
 	# Pools and arrays of the machine stay untouched until the user decides,
 	# and nothing updates a system that lives in memory.

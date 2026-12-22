@@ -22,3 +22,6 @@ orbit-theme-icons
 libgl1-mesa-dri
 sputnik-splash
 kosmos
+# The music during the installation goes through ALSA directly.
+alsa-utils
+alsa-ucm-conf

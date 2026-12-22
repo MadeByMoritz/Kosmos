@@ -8,6 +8,7 @@
 //! back.
 
 pub mod art;
+pub mod jukebox;
 mod pages;
 
 use kosmos_core::catalog::{self, Kind, Offer};
@@ -234,6 +235,8 @@ pub struct Wizard {
     swap_mib: String,
     review: Option<Review>,
     confirmed: bool,
+    /// Music while the installation runs.
+    music: bool,
     problems: Vec<Problem>,
     message: Option<(Tone, String)>,
     busy: bool,
@@ -295,6 +298,7 @@ impl Wizard {
             swap_mib: "4096".into(),
             review: None,
             confirmed: false,
+            music: true,
             problems: Vec::new(),
             message: None,
             busy: false,
@@ -323,6 +327,20 @@ impl Wizard {
     /// Waiting for an answer the page depends on.
     pub fn busy(&self) -> bool {
         self.busy || self.machine.is_none()
+    }
+
+    /// Whether music is wanted while the installation runs.
+    pub fn music(&self) -> bool {
+        self.music
+    }
+
+    pub fn set_music(&mut self, on: bool) {
+        self.music = on;
+    }
+
+    /// Whether the music should be heard right now.
+    pub fn music_now(&self) -> bool {
+        self.music && self.installing()
     }
 
     pub fn installing(&self) -> bool {
@@ -969,6 +987,10 @@ impl Wizard {
             "confirm" => {
                 self.confirmed = on;
                 self.message = None;
+            }
+            "music" => {
+                self.music = on;
+                return Redraw::Nothing;
             }
             _ => {
                 self.set_text(id, text);

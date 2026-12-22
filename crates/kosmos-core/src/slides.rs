@@ -25,7 +25,7 @@ pub const SLOGAN_BY: &str = "Moritz Eckhard Nickel";
 pub const SECONDS: u64 = 9;
 
 /// In the language of the moment. The projects are the ones on
-/// madebymoritz.de, told the way Moritz would tell them.
+/// madebymoritz.de, each named and described plainly, without a narrator.
 pub fn slides() -> Vec<Slide> {
     let s = |brand, title, text, link| Slide {
         brand,
@@ -37,7 +37,7 @@ pub fn slides() -> Vec<Slide> {
         s(
             Brand::PinkStarOs,
             tr("Danke fürs Installieren"),
-            tr("PinkStarOS ist mein eigenes System, und es freut mich, dass es jetzt auf diesem Rechner landet. Der Rest läuft von allein."),
+            tr("PinkStarOS wird jetzt auf diesem Rechner eingerichtet. Der Rest läuft von allein."),
             "github.com/MadeByMoritz",
         ),
         s(
@@ -50,25 +50,25 @@ pub fn slides() -> Vec<Slide> {
         s(
             Brand::PinkStarOs,
             "Orbit",
-            tr("Der Desktop ist von der Anmeldung bis zum Terminal Komet in Rust geschrieben. Ich arbeite selbst jeden Tag damit."),
+            tr("Der Desktop von PinkStarOS, von der Anmeldung bis zum Terminal Komet in Rust geschrieben."),
             "github.com/MadeByMoritz/orbit",
         ),
         s(
             Brand::MoritzLabs,
             "MoritzLabs DNS",
-            tr("Mein eigener Resolver mit eigener Filter-Engine: ohne Werbung und Tracker, verschlüsselt über DoH und DoT, mit Standorten in Frankfurt und Amsterdam. Geht auch auf dem Handy als privates DNS."),
+            tr("DNS mit Werbe- und Trackerschutz, verschlüsselt über DoH und DoT. Eigener Resolver mit eigener Filter-Engine, Standorte in Frankfurt und Amsterdam. Auch auf dem Handy als privates DNS nutzbar."),
             "dns.moritzlabs.de",
         ),
         s(
             Brand::MoritzLabs,
             "MoritzLabs NTP",
-            tr("Ein öffentlicher Zeitserver. Die Zeit kommt von den Atomuhren der PTB in Braunschweig und geht mit NTS gesichert weiter. Dieser Rechner stellt seine Uhr gleich danach."),
+            tr("Öffentlicher Zeitserver mit NTS. Die Zeit kommt von den Atomuhren der PTB in Braunschweig. PinkStarOS stellt seine Uhr danach."),
             "ntp.moritzlabs.de",
         ),
         s(
             Brand::MadeByMoritz,
             "Moritz Fonts",
-            tr("Die Schrift auf diesem Bildschirm habe ich von Grund auf selbst gebaut: Moritz Pulse für Titel, Moritz Beat für Text, Moritz Code für Code und Moritz Rhythm zum Lesen."),
+            tr("Eigene Schriften, von Grund auf konstruiert: Moritz Pulse für Titel, Moritz Beat für Text, Moritz Code für Code und Moritz Rhythm für Lesetexte. Diese Oberfläche ist darin gesetzt."),
             "github.com/MadeByMoritz/fonts",
         ),
         s(
@@ -86,13 +86,13 @@ pub fn slides() -> Vec<Slide> {
         s(
             Brand::MadeByMoritz,
             "Moritz Open License",
-            tr("Eine Lizenz für alles, was ich veröffentliche: nutzen, ändern und weitergeben, auch kommerziell. Nur die Namen und Logos bleiben bei mir."),
+            tr("Eine Lizenz für alle Veröffentlichungen: nutzen, ändern und weitergeben, auch kommerziell. Namen und Logos sind davon ausgenommen."),
             "legal.madebymoritz.de/lizenzen",
         ),
         s(
             Brand::MadeByMoritz,
             tr("Selbst gebaut und selbst betrieben"),
-            tr("Eigene Schriften, eigene Lizenz, eigene Server. Alle Projekte laufen auf einer Seite zusammen."),
+            tr("Eigene Schriften, eigene Lizenz, eigene Server. Alle Projekte stehen auf einer Seite."),
             "madebymoritz.de",
         ),
     ]

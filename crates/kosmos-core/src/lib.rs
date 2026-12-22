@@ -12,6 +12,7 @@ pub mod client;
 pub mod demo;
 pub mod disks;
 pub mod layout;
+pub mod music;
 pub mod plan;
 pub mod proto;
 pub mod slides;

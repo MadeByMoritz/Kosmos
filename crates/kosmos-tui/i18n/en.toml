@@ -2,7 +2,7 @@
 "Aufruf: kosmos-tui [--demo] [--socket PFAD] [--lang de|en]" = "Usage: kosmos-tui [--demo] [--socket PATH] [--lang de|en]"
 "Das Terminal ist zu klein. Nötig sind 50 × 15 Zeichen." = "The terminal is too small. It takes 50 × 15 characters."
 "Einen Moment …" = "One moment …"
-"L Protokoll · F10 Anhalten" = "L log · F10 stop"
+"L Protokoll · M Musik · F10 Anhalten" = "L log · M Music · F10 stop"
 "Nichts gefunden" = "Nothing found"
 "Noch einmal F10: Installation anhalten" = "F10 again: stop the installation"
 "Noch einmal F10: Installer beenden" = "F10 again: leave the installer"

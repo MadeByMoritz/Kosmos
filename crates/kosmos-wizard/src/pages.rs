@@ -177,6 +177,12 @@ impl Wizard {
                     options: vec![opt("Deutsch", "", true), opt("English", "", true)],
                     selected: usize::from(self.plan.language != "de"),
                 },
+                check(
+                    "music",
+                    tr("Musik während der Installation"),
+                    tr("Ein leiser Chiptune, während PinkStarOS eingerichtet wird. Lässt sich dabei jederzeit abschalten."),
+                    self.music,
+                ),
             ],
         )
     }
@@ -812,6 +818,13 @@ impl Wizard {
                         (tr("Schritt").into(), e.step.title().into()),
                         (tr("Kennung").into(), e.code.clone()),
                     ]));
+                    // The raw list of files says little to someone who
+                    // just wrote a stick; say what it means first.
+                    if e.code == "preflight.medium" {
+                        f.push(text(tr(
+                            "Das Installationsmedium ist beschädigt: Dateien darauf stimmen nicht mit ihren Prüfsummen überein. Meist wurde der Stick nicht vollständig beschrieben oder die ISO unvollständig geladen. Abhilfe: die Prüfsumme der ISO vergleichen, den Stick neu als Abbild schreiben oder einen anderen Stick nehmen.",
+                        )));
+                    }
                     f.push(text(e.detail.clone()));
                 }
                 f.push(dim(tr(

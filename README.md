@@ -20,6 +20,7 @@ Kosmos installiert [PinkStarOS](https://github.com/MadeByMoritz/PinkStarOS) auf 
 - **UEFI und BIOS.** Secure Boot geht mit ext4 und Btrfs, nicht mit ZFS.
 - **Programme zur Auswahl:** Firefox, Chromium, LibreOffice, Thunderbird, VLC, GIMP, Drucken, MoritzEdit Neo, Docker und Werkzeuge.
 - **Dienste zur Auswahl:** SSH-Server mit Passwort oder Schlüssel, automatische Sicherheitsupdates.
+- **Musik beim Installieren**, wer mag: ein leiser Chiptune von zehn Minuten Länge, den Kosmos selbst erzeugt. Der Haken dafür steht auf der ersten Seite, abschalten geht jederzeit.
 - **Deutsch und Englisch.**
 
 Bis zur Bestätigung in der Zusammenfassung wird nichts verändert.
