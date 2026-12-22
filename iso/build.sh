@@ -288,8 +288,8 @@ stage_image() {
 	mcopy -i "$tmp/esp.img" iso/boot/early.cfg ::EFI/debian/grub.cfg
 	mcopy -i "$tmp/esp.img" iso/boot/early.cfg ::boot/grub/grub.cfg
 
-	f=$WORK/out/pinkstaros-$version-amd64.iso
-	xorriso -as mkisofs -quiet -V PINKSTAROS -R -J -joliet-long -o "$f" \
+	f=$WORK/out/PinkStarOS-amd64.iso
+	xorriso -as mkisofs -quiet -V PinkStarOS -R -J -joliet-long -o "$f" \
 		--grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img -partition_offset 16 \
 		-b boot/grub/bios.img -no-emul-boot -boot-load-size 4 -boot-info-table --grub2-boot-info \
 		-append_partition 2 0xef "$tmp/esp.img" -appended_part_as_gpt \

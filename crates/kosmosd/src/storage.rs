@@ -271,11 +271,11 @@ impl Storage<'_> {
         match fs_kind {
             Filesystem::Btrfs => self
                 .run("format.btrfs", "mkfs.btrfs")
-                .args(["-q", "-f", "-L", "pinkstaros", partition])
+                .args(["-q", "-f", "-L", "PinkStarOS", partition])
                 .go(),
             _ => self
                 .run("format.ext4", "mkfs.ext4")
-                .args(["-q", "-F", "-L", "pinkstaros", partition])
+                .args(["-q", "-F", "-L", "PinkStarOS", partition])
                 .go(),
         }
     }

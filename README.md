@@ -39,7 +39,7 @@ Eine fertige ISO zum Herunterladen gibt es noch nicht. Wie sie gebaut wird, steh
 1. ISO auf einen USB-Stick schreiben. **Alles auf dem Stick wird gelöscht**, `/dev/sdX` ist der Stick:
 
    ```sh
-   sudo dd if=pinkstaros-1.0.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+   sudo dd if=PinkStarOS-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
    ```
 
 2. Vom Stick starten und im Menü die grafische oder die Textversion wählen.

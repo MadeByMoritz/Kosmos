@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+# The entries of GRUB's own 10_linux, called PinkStarOS and not "PinkStarOS
+# GNU/Linux". That script stays as it is and is only switched off, so its
+# updates arrive here too.
+set -e
+from=/etc/grub.d/10_linux
+[ -r "$from" ] || exit 0
+exec sh -c "$(sed 's|"${GRUB_DISTRIBUTOR} GNU/Linux"|"${GRUB_DISTRIBUTOR}"|' "$from")" "$from"

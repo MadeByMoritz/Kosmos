@@ -17,6 +17,12 @@ configure)
 	if [ ! -e /etc/dpkg/origins/default ] || [ "$(readlink /etc/dpkg/origins/default)" = debian ]; then
 		ln -sfn pinkstaros /etc/dpkg/origins/default
 	fi
+	# 10_pinkstaros writes these entries; without its executable bit GRUB
+	# passes over a script. The override survives updates of grub-common.
+	if ! dpkg-statoverride --list /etc/grub.d/10_linux >/dev/null; then
+		dpkg-statoverride --add root root 0644 /etc/grub.d/10_linux
+	fi
+	[ ! -e /etc/grub.d/10_linux ] || chmod 0644 /etc/grub.d/10_linux
 	;;
 esac
 exit 0

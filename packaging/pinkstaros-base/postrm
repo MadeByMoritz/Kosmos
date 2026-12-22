@@ -8,6 +8,10 @@ remove | abort-install | disappear)
 	if [ "$(readlink /etc/dpkg/origins/default)" = pinkstaros ]; then
 		ln -sfn debian /etc/dpkg/origins/default
 	fi
+	if dpkg-statoverride --list /etc/grub.d/10_linux >/dev/null; then
+		dpkg-statoverride --remove /etc/grub.d/10_linux
+		[ ! -e /etc/grub.d/10_linux ] || chmod 0755 /etc/grub.d/10_linux
+	fi
 	;;
 esac
 exit 0

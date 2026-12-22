@@ -166,7 +166,8 @@ def look(r: Remote, case: str, degraded: bool) -> None:
     want("identity", "cat /etc/os-release", "PinkStarOS")
     want("no other name", "cat /etc/issue /etc/issue.net /etc/motd; run-parts /etc/update-motd.d 2>/dev/null; "
          "lsb_release -ds 2>/dev/null; hostnamectl; " + root + "grep menuentry /boot/grub/grub.cfg", "PinkStarOS",
-         absent=("Debian GNU",))
+         absent=("Debian GNU", "PinkStarOS GNU", "PinkStarOS 1"))
+    want("menu entries", root + "grep -c '^menuentry .PinkStarOS.' /boot/grub/grub.cfg", "1")
     want("vendor", "dpkg-vendor --query Vendor; cat /etc/dpkg/origins/default; "
          "dpkg-query -W -f '${Status}\\n' pinkstaros-base", "PinkStarOS", "Parent: Debian", "installed")
     want("host name", "hostname", case)
@@ -207,6 +208,15 @@ def look(r: Remote, case: str, degraded: bool) -> None:
         want("programs", "command -v libreoffice thunderbird vlc gimp", "libreoffice", "thunderbird", "vlc", "gimp")
     else:
         want("no desktop", "dpkg -l | grep -c '^ii  orbit-' ; echo end", "0")
+    # Every text with a name in it, to read after the run.
+    with open(os.path.join(WORK, f"{case}-names.txt"), "w") as f:
+        for cmd in ("cat /etc/os-release", "cat /etc/issue", "cat /etc/issue.net", "cat /etc/motd",
+                    "cat /etc/dpkg/origins/default", "hostnamectl", "uname -v", "cat /etc/debian_version",
+                    root + "grep -oE \"^\\s*(menuentry|submenu) '[^']*'\" /boot/grub/grub.cfg", root + "efibootmgr",
+                    root + "grep -rIl 'Debian GNU/Linux' /etc /usr/lib/os-release /usr/share/base-files "
+                    "/usr/share/applications /usr/share/desktop-base",
+                    "dpkg-query -W -f '${Package} ${Version}\\n' desktop-base reportbug popularity-contest"):
+            f.write(f"$ {cmd.replace(root, '')}\n{r.run(cmd)[1]}\n\n")
     if bad:
         raise RuntimeError("\n    ".join(["not as it should be"] + bad))
 
