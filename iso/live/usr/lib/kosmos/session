@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-MOL-1.0
 # Start the installer the boot menu asked for. When it ends, offer it again.
 ui=gui lang=de
+# shellcheck disable=SC2013 # one line of words
 for a in $(cat /proc/cmdline); do
 	case $a in
 	kosmos.ui=*) ui=${a#*=} ;;
