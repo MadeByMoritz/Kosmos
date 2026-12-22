@@ -7,7 +7,6 @@ use std::time::Duration;
 
 use kosmos_core::client::Client;
 use kosmos_core::slides::{slides, SECONDS};
-use kosmos_wizard::jukebox::Jukebox;
 use kosmos_wizard::{Field, Outcome, Page, PageId, Redraw, Task, Value, Wizard};
 use orbit_i18n::tr;
 use orbit_kit::app::Placement;
@@ -78,7 +77,6 @@ struct Install {
     slides: WidgetId,
     log: WidgetId,
     toggle: WidgetId,
-    music: WidgetId,
     text: WidgetId,
     percent: WidgetId,
     bar: WidgetId,
@@ -317,7 +315,7 @@ fn fields(
 }
 
 /// Slides or log, with the progress below.
-fn install(app: &mut App, body: WidgetId, logos: &Logos, music: bool) -> Install {
+fn install(app: &mut App, body: WidgetId, logos: &Logos) -> Install {
     let all = slides();
     let first = all[0];
     let slides = add_flex(app, body, Slides::new(logos.clone(), first, all.len()));
@@ -326,19 +324,12 @@ fn install(app: &mut App, body: WidgetId, logos: &Logos, music: bool) -> Install
     let row = app.add_child(body, Flex::row().spacing(12.0).cross(CrossAlign::Center));
     let text = add_flex(app, row, Label::new(""));
     let percent = app.add_child(row, Label::new("").style(LabelStyle::Bold));
-    let music = app.add_child(
-        row,
-        Button::new(tr("Musik"))
-            .kind(ButtonKind::Toggle)
-            .checked(music),
-    );
     let toggle = app.add_child(row, Button::new(tr("Protokoll")).kind(ButtonKind::Toggle));
     let bar = app.add_child(body, ProgressBar::new(Some(0.0)));
     Install {
         slides,
         log,
         toggle,
-        music,
         text,
         percent,
         bar,
@@ -362,7 +353,6 @@ struct Shell {
     layout: (String, String),
     /// Counts the installations, so that timers of an old one end.
     round: u32,
-    jukebox: Jukebox,
 }
 
 type Shared = Rc<RefCell<Shell>>;
@@ -375,7 +365,7 @@ impl Shell {
         self.shown = Frame::of(&self.w, &page);
         self.ids = frame(app, &self.w, &page, self.demo);
         if self.w.installing() {
-            self.ids.install = Some(install(app, self.ids.body, &self.logos, self.w.music()));
+            self.ids.install = Some(install(app, self.ids.body, &self.logos));
             self.progress(app);
         } else {
             self.fill(app, &page);
@@ -504,7 +494,6 @@ impl Shell {
             self.advertise(rt, me);
         }
         self.follow_keyboard();
-        self.jukebox.follow(self.w.music_now());
         self.work(rt);
     }
 
@@ -626,21 +615,6 @@ impl Shell {
             .is_some_and(|i| i.toggle == a.source)
         {
             self.toggle_log(rt);
-            return;
-        }
-        if let Some(button) = self
-            .ids
-            .install
-            .as_ref()
-            .map(|i| i.music)
-            .filter(|m| *m == a.source)
-        {
-            let on = !self.w.music();
-            self.w.set_music(on);
-            if let Some(app) = rt.ui(self.window) {
-                app.with_widget::<Button, _>(button, |b, cx| b.set_checked(cx, on));
-            }
-            self.jukebox.follow(self.w.music_now());
             return;
         }
         if a.kind == ActionKind::Clicked {
@@ -879,7 +853,6 @@ fn open(
         asking: false,
         layout: Default::default(),
         round: 0,
-        jukebox: Jukebox::default(),
     }));
     SHELL.with(|s| *s.borrow_mut() = Some(Rc::clone(&shell)));
     {
@@ -937,7 +910,7 @@ mod tests {
         let page = w.page();
         let mut ids = frame(&mut app, w, &page, true);
         if w.installing() {
-            ids.install = Some(install(&mut app, ids.body, &Logos::new(), true));
+            ids.install = Some(install(&mut app, ids.body, &Logos::new()));
         } else {
             ids.keys = fields(&mut app, ids.body, &page, &Logos::new()).1;
         }

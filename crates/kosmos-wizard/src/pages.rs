@@ -177,12 +177,6 @@ impl Wizard {
                     options: vec![opt("Deutsch", "", true), opt("English", "", true)],
                     selected: usize::from(self.plan.language != "de"),
                 },
-                check(
-                    "music",
-                    tr("Musik während der Installation"),
-                    tr("Ein leiser Chiptune, während PinkStarOS eingerichtet wird. Lässt sich dabei jederzeit abschalten."),
-                    self.music,
-                ),
             ],
         )
     }

@@ -20,7 +20,6 @@ Kosmos installiert [PinkStarOS](https://github.com/MadeByMoritz/PinkStarOS) auf 
 - **UEFI und BIOS.** Secure Boot geht mit ext4 und Btrfs, nicht mit ZFS.
 - **Programme zur Auswahl:** Firefox, Chromium, LibreOffice, Thunderbird, VLC, GIMP, Drucken, MoritzEdit Neo, Docker und Werkzeuge.
 - **Dienste zur Auswahl:** SSH-Server mit Passwort oder Schlüssel, automatische Sicherheitsupdates.
-- **Musik beim Installieren**, wer mag: ein leiser Chiptune von zehn Minuten Länge, den Kosmos selbst erzeugt. Der Haken dafür steht auf der ersten Seite, abschalten geht jederzeit.
 - **Deutsch und Englisch.**
 
 Bis zur Bestätigung in der Zusammenfassung wird nichts verändert.
@@ -40,7 +39,7 @@ Die fertige ISO steht im [Release von PinkStarOS](https://github.com/MadeByMorit
 1. ISO auf einen USB-Stick schreiben. **Alles auf dem Stick wird gelöscht**, `/dev/sdX` ist der Stick:
 
    ```sh
-   sudo dd if=PinkStarOS-1.0.2-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+   sudo dd if=PinkStarOS-1.0.3-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
    ```
 
 2. Vom Stick starten und im Menü die grafische oder die Textversion wählen.

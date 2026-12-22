@@ -168,6 +168,10 @@ def look(r: Remote, case: str, degraded: bool) -> None:
          "lsb_release -ds 2>/dev/null; hostnamectl; " + root + "grep menuentry /boot/grub/grub.cfg", "PinkStarOS",
          absent=("Debian GNU", "PinkStarOS GNU", "PinkStarOS 1"))
     want("menu entries", root + "grep -c '^menuentry .PinkStarOS.' /boot/grub/grub.cfg", "1")
+    # The menu is Sputnik's, with its German texts, and stays so when it is written again.
+    theme = root + "sh -c 'sputnik-grub-theme status; grep \"^ *set theme=\" /boot/grub/grub.cfg; ls /boot/grub/themes/sputnik'"
+    want("boot menu", theme, "theme: installed", "/themes/sputnik/theme-de.txt", "theme-de.txt", "SHA256SUMS", absent=("MISSING",))
+    want("menu language", root + "grep -c \"^ *set lang=de_DE\" /boot/grub/grub.cfg", "1")
     want("vendor", "dpkg-vendor --query Vendor; cat /etc/dpkg/origins/default; "
          "dpkg-query -W -f '${Status}\\n' pinkstaros-base", "PinkStarOS", "Parent: Debian", "installed")
     want("host name", "hostname", case)
@@ -182,6 +186,7 @@ def look(r: Remote, case: str, degraded: bool) -> None:
     want("sources", "cat /etc/apt/sources.list.d/*.sources", "deb.debian.org")
     want("next kernel", root + "update-initramfs -u && echo done", "done")
     want("menu", root + "update-grub && echo done", "done")
+    want("boot menu after an update", theme, "theme: installed", "/themes/sputnik/theme-de.txt", absent=("MISSING",))
     if uefi:
         want("firmware entry", root + "efibootmgr", "PinkStarOS")
     if sb:

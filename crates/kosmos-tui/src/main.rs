@@ -15,7 +15,6 @@ use std::time::{Duration, Instant};
 
 use kosmos_core::client::Client;
 use kosmos_core::proto::SOCKET;
-use kosmos_wizard::jukebox::Jukebox;
 use kosmos_wizard::{PageId, Wizard};
 use orbit_i18n::{tr, Language};
 
@@ -77,9 +76,7 @@ fn run(client: Client, mut w: Wizard, demo: bool) -> std::io::Result<()> {
     let mut asked = Instant::now();
     let mut waiting = false;
     let mut size = (0, 0);
-    let mut jukebox = Jukebox::default();
     loop {
-        jukebox.follow(w.music_now());
         for task in w.tasks() {
             let (tx, client) = (tx.clone(), client.clone());
             thread::spawn(move || {

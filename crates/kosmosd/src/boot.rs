@@ -12,6 +12,8 @@ use crate::storage::{inside, Esp};
 
 const ID: &str = "pinkstaros";
 const TITLE: &str = "PinkStarOS";
+/// Sets up the boot menu of Sputnik; there with the package `sputnik-grub`.
+const THEME_TOOL: &str = "/usr/sbin/sputnik-grub-theme";
 
 pub fn install(job: &Job) -> Result<()> {
     let log = job.log;
@@ -79,7 +81,19 @@ pub fn install(job: &Job) -> Result<()> {
         }
     }
     log.part(0.85);
-    grub(job, "boot.update-grub", "update-grub").go()?;
+    // The packages came before GRUB had its directory, so Sputnik could
+    // not set its menu up then and left it for later. This is later.
+    if inside(THEME_TOOL).exists() {
+        grub(job, "boot.theme", THEME_TOOL)
+            .args(["install", "--no-update", "--quiet"])
+            .go()?;
+    }
+    // Written as the system itself will write it later, in its language:
+    // GRUB decides by LANG whether the menu loads its translations.
+    grub(job, "boot.update-grub", "update-grub")
+        .env("LANG", &job.plan.locale)
+        .env("LC_ALL", &job.plan.locale)
+        .go()?;
     if job.mounted.esps.len() > 1 {
         job.inside("boot.esp-sync", "/usr/sbin/pinkstaros-esp-sync")
             .arg("--all")
@@ -258,6 +272,9 @@ pub fn verify(job: &Job) -> Result<()> {
     if !cfg.contains(&format!("vmlinuz-{kernel}")) {
         return Err(fault("verify.grub", "no entry for the kernel"));
     }
+    if inside(THEME_TOOL).exists() && !names_theme(&cfg) {
+        return Err(fault("verify.grub", "the menu of Sputnik is not set up"));
+    }
     if let Some(p) = &job.mounted.pools {
         if !cfg.contains(&format!("root=ZFS={}", p.root_dataset())) {
             return Err(fault("verify.grub", "no root=ZFS"));
@@ -291,9 +308,30 @@ pub fn verify(job: &Job) -> Result<()> {
     Ok(())
 }
 
+/// Whether the menu written by `update-grub` shows Sputnik's theme.
+fn names_theme(cfg: &str) -> bool {
+    cfg.lines().any(|l| {
+        let l = l.trim_start();
+        l.starts_with("set theme=") && l.contains("/themes/sputnik/")
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sees_whether_the_menu_has_its_theme() {
+        let with = "insmod gfxmenu\n  loadfont ($root)/boot/grub/themes/sputnik/beat-24.pf2\nset theme=($root)/boot/grub/themes/sputnik/theme-de.txt\nexport theme\n";
+        let pool = "set theme=($root)/BOOT/pinkstaros@/grub/themes/sputnik/theme-en.txt\n";
+        let plain = "### BEGIN /etc/grub.d/05_debian_theme ###\nset menu_color_normal=cyan/blue\n# set theme=/boot/grub/themes/sputnik/theme-de.txt\n";
+        assert!(names_theme(with));
+        assert!(names_theme(pool));
+        assert!(!names_theme(plain));
+        assert!(!names_theme(
+            "set theme=($root)/boot/grub/themes/other/theme.txt\n"
+        ));
+    }
 
     #[test]
     fn finds_old_entries() {

@@ -147,5 +147,3 @@
 "{n} Partition" = { one = "{n} partition", other = "{n} partitions" }
 "Öffentlicher SSH-Schlüssel" = "Public SSH key"
 "Das Installationsmedium ist beschädigt: Dateien darauf stimmen nicht mit ihren Prüfsummen überein. Meist wurde der Stick nicht vollständig beschrieben oder die ISO unvollständig geladen. Abhilfe: die Prüfsumme der ISO vergleichen, den Stick neu als Abbild schreiben oder einen anderen Stick nehmen." = "The installation medium is damaged: files on it do not match their checksums. Usually the stick was not written completely or the ISO was not downloaded completely. What helps: compare the checksum of the ISO, write the stick again as an image, or take another stick."
-"Ein leiser Chiptune, während PinkStarOS eingerichtet wird. Lässt sich dabei jederzeit abschalten." = "A quiet chiptune while PinkStarOS is being set up. It can be switched off at any time."
-"Musik während der Installation" = "Music during the installation"
