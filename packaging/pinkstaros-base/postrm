@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+set -e
+case "$1" in
+remove | abort-install | disappear)
+	dpkg-divert --package pinkstaros-base --quiet --rename --remove \
+		--divert /usr/lib/os-release.debian /usr/lib/os-release
+	if [ "$(readlink /etc/dpkg/origins/default)" = pinkstaros ]; then
+		ln -sfn debian /etc/dpkg/origins/default
+	fi
+	;;
+esac
+exit 0

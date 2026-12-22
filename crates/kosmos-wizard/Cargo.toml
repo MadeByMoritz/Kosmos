@@ -1,0 +1,17 @@
+[package]
+name = "kosmos-wizard"
+description = "Kosmos: the pages of the installer, without a user interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kosmos-core.workspace = true
+orbit-i18n.workspace = true
+
+[lints]
+workspace = true

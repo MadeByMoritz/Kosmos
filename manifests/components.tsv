@@ -1,0 +1,36 @@
+# Released packages of PinkStarOS that go onto the medium.
+# file	sha256	url
+pinkpkg_1.1.1_amd64.deb	c42166f2adc8ceecc6e8aac7510d5511db8d12dcc5adb45a55c60aae898d0a1b	https://github.com/MadeByMoritz/PinkPkg/releases/download/v1.1.1/pinkpkg_1.1.1_amd64.deb
+kryorbit_1.1.7_amd64.deb	440361381496548f15ea3f12b195f76a3307c35e2320a74bcc5352179559e125	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/kryorbit_1.1.7_amd64.deb
+orbit-backgrounds_1.1.7_all.deb	b57cf075fdb7db58bd663b3ab10f5c0d0205eac8ba666ba7d72daf873ddff6d9	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-backgrounds_1.1.7_all.deb
+orbit-calc_1.1.7_amd64.deb	5d5f7e46e399ec5b97e8abd29794d19416bab8b698490d0051b9bd084063a578	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-calc_1.1.7_amd64.deb
+orbit-cast_1.1.7_amd64.deb	dd73d64e4bb6d0658ebb24a09ea02785f51636b8f4fc0abb3c088ac25c6e69ca	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-cast_1.1.7_amd64.deb
+orbit-compositor_1.1.7_amd64.deb	48ad374c096847b7e34c080b4c663ef96fc88f37cbac3fb83aa179f6661f3546	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-compositor_1.1.7_amd64.deb
+orbit-defaults_1.1.7_all.deb	e80aa927f626404bcd908a5ae1d98d73058f3dc1eef6e138d15154107de872d5	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-defaults_1.1.7_all.deb
+orbit-desktop_1.1.7_all.deb	da15fd863f44eb0db37091a992c149229716924124710e38da30b57f23d01c4f	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-desktop_1.1.7_all.deb
+orbit-drives_1.1.7_amd64.deb	f485c7b759a7bf0a272857908b92f37ac701b465d88ae67e17d833584c24fadc	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-drives_1.1.7_amd64.deb
+orbit-files_1.1.7_amd64.deb	4c26ed0d2be8e1a3d1c97d9db1b75442804a7548395b75012256de1a0c45edcf	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-files_1.1.7_amd64.deb
+orbit-fonts_1.1.7_all.deb	8a4d2b7992362cef125f3f0f3c6ff588c0cdd006e9e0bdf158c1a26a5a1cca6c	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-fonts_1.1.7_all.deb
+orbit-komet_1.1.7_amd64.deb	506a96f057606508ed350cd205e7592cc577d7509b56bf2a104c944e8680c59c	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-komet_1.1.7_amd64.deb
+orbit-lock_1.1.7_amd64.deb	c57f1c1d57d29389d4d870a8cb52e6324c5b64496001cf517a161eff339b300e	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-lock_1.1.7_amd64.deb
+orbit-login_1.1.7_amd64.deb	12c36008452ee94c19487180aaab9b609e25b4306bf657f83c44b434beee1e5f	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-login_1.1.7_amd64.deb
+orbit-netd_1.1.7_amd64.deb	25947637cb703609b21f5141077c43183d9a46c515beb3191abf343c3ebcea79	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-netd_1.1.7_amd64.deb
+orbit-polkit-agent_1.1.7_amd64.deb	4dd81b678cf7d79d595d0359c2c238f3887f59ceb0730fda4aa9103afa2c0a80	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-polkit-agent_1.1.7_amd64.deb
+orbit-portal_1.1.7_amd64.deb	873c4472ad57d05101425d8ff06eff9dbd0b53ada4764bd4dc6600f8c9d82349	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-portal_1.1.7_amd64.deb
+orbit-session_1.1.7_amd64.deb	37c6b418808b4cfffb7714f2da2ef25779e8cd67e68d9640ab884cd34ec66635	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-session_1.1.7_amd64.deb
+orbit-settings_1.1.7_amd64.deb	5d8066b8f6c1981934db3a95a610b850caeedc3b674868d144082208843c4d3e	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-settings_1.1.7_amd64.deb
+orbit-shell_1.1.7_amd64.deb	19b3ec19dc00a4f618264d7a549418e5c4b90f7a5eedfe36c2b78e5eb55d9fee	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-shell_1.1.7_amd64.deb
+orbit-sysmon_1.1.7_amd64.deb	d2917189963de57dfa8c6396004c665574e55ca6c8354a403e2a66fb1e1af5e3	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-sysmon_1.1.7_amd64.deb
+orbit-theme-cursors_1.1.7_all.deb	e420e7e2afb3e6537ec148c0c968aecd371f7d8efd9afc759a968d0df8ad0278	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-theme-cursors_1.1.7_all.deb
+orbit-theme-gtk-qt_1.1.7_all.deb	47d49dbe814275b29a9fdfc9b1fe890511ab5913f0904b87bf6c51a9a0728836	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-theme-gtk-qt_1.1.7_all.deb
+orbit-theme-icons_1.1.7_all.deb	87a5098d1db4a3476fc616a82a7fef83fb67b884ee4b53b3c578e2c8db7b3fa8	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-theme-icons_1.1.7_all.deb
+orbit-touchpad_1.1.7_amd64.deb	b99e81a7a1ef956bd05f7ebcc02668df63878c3394bede44f2f59ac89f2395d8	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-touchpad_1.1.7_amd64.deb
+orbit-viewer_1.1.7_amd64.deb	d706953d33881295cd1f9c63e905ffb459180a5dc478282001bf6c1f4ba20a0b	https://github.com/MadeByMoritz/orbit/releases/download/v1.1.7/orbit-viewer_1.1.7_amd64.deb
+mzed_0.3.3_amd64.deb	cd54544611b7a6e644b4a3f8aa982c79781ab7b8c5bca211f2beb070413eef4f	https://github.com/MadeByMoritz/MoritzEdit/releases/download/v0.3.3/mzed_0.3.3_amd64.deb
+moritzedit-neo_1.0.1_amd64.deb	a30faba39303065d9bbfa63750e05bcc2e88073cc9d776d2456158e5b7176a26	https://github.com/MadeByMoritz/MoritzEdit-Neo/releases/download/v1.0.1/moritzedit-neo_1.0.1_amd64.deb
+sputnik-grub_1.2.0_all.deb	78e8eaea401c060bc7ec9d488fca6abd510074081c0cce6f63979b65f913d61f	https://github.com/MadeByMoritz/Sputnik-Bootmanager/releases/download/v1.2.0/sputnik-grub_1.2.0_all.deb
+sputnik-splash_1.2.0_amd64.deb	ddbf332f54a18cf1376e9bfc3216636b9d60055d5fd35bf71bba1345525a4720	https://github.com/MadeByMoritz/Sputnik-Bootmanager/releases/download/v1.2.0/sputnik-splash_1.2.0_amd64.deb
+sanctuary_1.3.0_amd64.deb	14625cfcf4fafce141f4cedc2b932e50708ef09aff98628bd8a4e17756991c5f	https://github.com/MadeByMoritz/Sanctuary/releases/download/v1.3.0/sanctuary_1.3.0_amd64.deb
+sanctuary-orbit_1.3.0_amd64.deb	2b7d9a316c97273a32200f75b46e8ad4902e0eb0b6ca2fddb7fb2b2e0f3e08f1	https://github.com/MadeByMoritz/Sanctuary/releases/download/v1.3.0/sanctuary-orbit_1.3.0_amd64.deb
+zenit_1.3.1_amd64.deb	dbab7d44b0e43a1d127b06b224090316ce2fb2811f1bfa218ac19a5ab3d063e7	https://github.com/MadeByMoritz/Zenit/releases/download/v1.3.1/zenit_1.3.1_amd64.deb
+daybreak_1.0.2_amd64.deb	91dce3c77ac85eb839d0ca156c2fe91dfb76fdc138f81b29e8eec18103516d99	https://github.com/MadeByMoritz/Daybreak/releases/download/v1.0.2/daybreak_1.0.2_amd64.deb

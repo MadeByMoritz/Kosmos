@@ -1,0 +1,40 @@
+# ISO bauen und testen
+
+## Bauen
+
+Der Bau läuft in einer virtuellen Maschine mit Debian 13. Auf dem eigenen Rechner sind keine Root-Rechte nötig, nur KVM, QEMU, Rust und etwa 30 GB Platz. Einmalig das Abbild `debian-13-nocloud-amd64.qcow2` von [cloud.debian.org](https://cloud.debian.org/images/cloud/trixie/latest/) laden.
+
+```sh
+cargo build --release
+python3 iso/builder.py up debian-13-nocloud-amd64.qcow2
+python3 iso/builder.py build
+python3 iso/builder.py down
+```
+
+Die ISO liegt danach mit Prüfsumme in `dist/`. Fertige Schritte werden beim nächsten Mal übersprungen. `ZSTD=3` packt schneller und größer, gut für Tests.
+
+### Versionen
+
+`manifests/components.tsv` legt die Pakete von PinkStarOS mit Version und Prüfsumme fest. `manifests/*.list` nennt die Debian-Pakete.
+
+## Testen
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+python3 tests/install_test.py dist/pinkstaros-1.0.0-amd64.iso
+```
+
+Das letzte installiert in virtuellen Maschinen, startet das Ergebnis von den eigenen Laufwerken und prüft es über SSH. Einzelne Fälle gehen mit ihrem Namen, etwa `zfs-uefi zfs-bios`.
+
+## Ohne Oberfläche installieren
+
+`kosmosd` kann auf dem laufenden Medium auch einen fertigen Plan abarbeiten:
+
+```sh
+kosmosd --check plan.json
+kosmosd --apply plan.json --secrets geheim.json --yes
+```
+
+Einen vollständigen Plan erzeugt `plan()` in `tests/install_test.py`. `kosmosd --machine` zeigt die erkannten Laufwerke, `kosmosd --catalog` die Programme.

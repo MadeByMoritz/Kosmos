@@ -1,0 +1,13 @@
+PRETTY_NAME="PinkStarOS 1.0"
+NAME="PinkStarOS"
+VERSION_ID="1.0"
+VERSION="1.0"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+ID=pinkstaros
+ID_LIKE=debian
+ANSI_COLOR="1;38;2;255;61;129"
+LOGO=pinkstaros
+HOME_URL="https://madebymoritz.de/"
+SUPPORT_URL="https://github.com/MadeByMoritz/PinkStarOS"
+BUG_REPORT_URL="https://github.com/MadeByMoritz/PinkStarOS/issues"

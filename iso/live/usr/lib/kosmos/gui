@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+# Runs inside the compositor, which ends together with the installer.
+kosmos-gui --lang "$1"
+echo $? >"$XDG_RUNTIME_DIR/kosmos-gui"
+kill "$(cat "$XDG_RUNTIME_DIR/orbit-comp.pid")"

@@ -1,0 +1,43 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+# Start the installer the boot menu asked for. When it ends, offer it again.
+ui=gui lang=de
+for a in $(cat /proc/cmdline); do
+	case $a in
+	kosmos.ui=*) ui=${a#*=} ;;
+	kosmos.lang=en) lang=en ;;
+	esac
+done
+case $lang in en) LANG=en_US.UTF-8 ;; *) LANG=de_DE.UTF-8 ;; esac
+export LANG LANGUAGE=$lang
+[ "$(tty)" != /dev/ttyS0 ] || ui=serial
+# Whatever the kernel printed is over now.
+i=0
+while [ ! -S /run/kosmos/kosmosd.sock ] && [ $i -lt 100 ]; do
+	sleep 0.1
+	i=$((i + 1))
+done
+
+if [ "$ui" = gui ]; then
+	export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=PinkStarOS
+	rm -f "$XDG_RUNTIME_DIR/kosmos-gui"
+	orbit-comp --spawn "/usr/lib/kosmos/gui $lang" >"$XDG_RUNTIME_DIR/orbit-comp.log" 2>&1 &
+	echo $! >"$XDG_RUNTIME_DIR/orbit-comp.pid"
+	wait $!
+	# Without a word from the graphical installer it never came up.
+	if [ "$(cat "$XDG_RUNTIME_DIR/kosmos-gui" 2>/dev/null)" != 0 ]; then
+		logger -t kosmos "graphical installer failed, falling back to text"
+		tail -n 20 "$XDG_RUNTIME_DIR/orbit-comp.log" | logger -t kosmos
+		kosmos-tui --lang $lang
+	fi
+else
+	kosmos-tui --lang $lang
+fi
+
+clear
+if [ $lang = en ]; then
+	echo 'Enter starts Kosmos again. A root shell is on Ctrl+Alt+F2.'
+else
+	echo 'Enter startet Kosmos wieder. Eine Root-Shell liegt auf Strg+Alt+F2.'
+fi
+read -r _

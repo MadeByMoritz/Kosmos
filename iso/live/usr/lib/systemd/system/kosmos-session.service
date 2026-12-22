@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+[Unit]
+Description=Kosmos on the screen
+After=systemd-user-sessions.service systemd-logind.service kosmosd.service getty@tty1.service sputnik-splash-quit.service
+Conflicts=getty@tty1.service
+ConditionPathExists=/dev/tty1
+
+[Service]
+ExecStart=/usr/lib/kosmos/session
+User=kosmos
+PAMName=kosmos-live
+Environment=XDG_SEAT=seat0 XDG_VTNR=1 TERM=linux
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+// Every disk of a mirror starts on its own: pinkstaros-esp-sync(8)
+DPkg::Pre-Invoke { "[ ! -x /usr/sbin/pinkstaros-esp-sync ] || /usr/sbin/pinkstaros-esp-sync --mount || true"; };
+DPkg::Post-Invoke { "[ ! -x /usr/sbin/pinkstaros-esp-sync ] || /usr/sbin/pinkstaros-esp-sync || true"; };

@@ -1,0 +1,9 @@
+
+PinkStarOS baut auf Debian auf, gehört aber nicht zum Debian-Projekt.
+Freie Software ohne Gewähr, Lizenzen in /usr/share/doc/*/copyright.
+Hilfe zu Paketen: pinkpkg --help
+
+PinkStarOS is based on Debian but is not part of the Debian project.
+Free software without any warranty, licences in /usr/share/doc/*/copyright.
+Help with packages: pinkpkg --help
+

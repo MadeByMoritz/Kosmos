@@ -1,0 +1,7 @@
+# "Important" packages of Debian that PinkStarOS does without.
+ifupdown
+tasksel
+tasksel-data
+vim-tiny
+vim-common
+debconf-i18n

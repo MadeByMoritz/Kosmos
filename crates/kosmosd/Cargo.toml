@@ -1,0 +1,20 @@
+[package]
+name = "kosmosd"
+description = "Kosmos: the root service that carries out an installation plan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kosmos-core.workspace = true
+orbit-i18n.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rustix.workspace = true
+
+[lints]
+workspace = true

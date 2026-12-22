@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+set -e
+case "$1" in
+install | upgrade)
+	dpkg-divert --package pinkstaros-base --quiet --rename --add \
+		--divert /usr/lib/os-release.debian /usr/lib/os-release
+	;;
+esac
+exit 0

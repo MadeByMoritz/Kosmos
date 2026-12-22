@@ -1,0 +1,24 @@
+# What the running medium needs besides the base system and Orbit.
+live-boot
+live-boot-initramfs-tools
+squashfs-tools
+cryptsetup-bin
+btrfs-progs
+zfsutils-linux
+efibootmgr
+ntfs-3g
+xfsprogs
+lvm2
+mdadm
+smartmontools
+fonts-terminus
+network-manager
+wpasupplicant
+libpam-runtime
+orbit-compositor
+orbit-fonts
+orbit-theme-cursors
+orbit-theme-icons
+libgl1-mesa-dri
+sputnik-splash
+kosmos

@@ -1,0 +1,20 @@
+[package]
+name = "kosmos-tui"
+description = "Kosmos: the installer of PinkStarOS for the terminal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kosmos-core.workspace = true
+kosmos-wizard.workspace = true
+orbit-i18n.workspace = true
+png.workspace = true
+rustix.workspace = true
+
+[lints]
+workspace = true

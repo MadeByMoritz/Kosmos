@@ -1,0 +1,17 @@
+[package]
+name = "kosmos-espsync"
+description = "Keeps the EFI system partitions of a mirror equal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "pinkstaros-esp-sync"
+path = "src/main.rs"
+
+[lints]
+workspace = true

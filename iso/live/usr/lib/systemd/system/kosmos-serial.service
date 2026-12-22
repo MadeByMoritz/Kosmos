@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+[Unit]
+Description=Kosmos on the serial line
+After=systemd-user-sessions.service kosmosd.service
+Conflicts=serial-getty@ttyS0.service
+ConditionKernelCommandLine=kosmos.ui=serial
+
+[Service]
+ExecStart=/usr/lib/kosmos/session
+User=kosmos
+Environment=TERM=vt220
+TTYPath=/dev/ttyS0
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=journal
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

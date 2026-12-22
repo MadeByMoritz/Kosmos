@@ -1,0 +1,21 @@
+[package]
+name = "kosmos-gui"
+description = "Kosmos: the installer of PinkStarOS for the screen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+kosmos-core.workspace = true
+kosmos-wizard.workspace = true
+orbit-i18n.workspace = true
+orbit-kit.workspace = true
+orbit-look.workspace = true
+orbit-settings.workspace = true
+
+[lints]
+workspace = true

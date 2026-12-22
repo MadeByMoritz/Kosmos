@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+[Unit]
+Description=Kosmos installation service
+Before=kosmos-session.service kosmos-serial.service
+After=systemd-udev-settle.service dbus.service
+
+[Service]
+ExecStart=/usr/sbin/kosmosd
+Restart=on-failure
+RestartSec=1
+# Mounts of the new system stay with the service.
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

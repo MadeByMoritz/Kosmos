@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+set -e
+case "$1" in
+configure)
+	# Only the untouched greeting of Debian is replaced.
+	if [ -f /etc/issue ] && grep -q '^Debian GNU/Linux' /etc/issue; then
+		printf 'PinkStarOS \\n \\l\n\n' >/etc/issue
+	fi
+	if [ -f /etc/issue.net ] && grep -q '^Debian GNU/Linux' /etc/issue.net; then
+		echo 'PinkStarOS' >/etc/issue.net
+	fi
+	if [ -f /etc/motd ] && grep -q 'The programs included with the Debian GNU/Linux' /etc/motd; then
+		cp /usr/share/pinkstaros/motd /etc/motd
+	fi
+	# base-files points this at Debian once and leaves it alone afterwards.
+	if [ ! -e /etc/dpkg/origins/default ] || [ "$(readlink /etc/dpkg/origins/default)" = debian ]; then
+		ln -sfn pinkstaros /etc/dpkg/origins/default
+	fi
+	;;
+esac
+exit 0

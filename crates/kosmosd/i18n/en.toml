@@ -1,0 +1,4 @@
+# English texts of kosmosd. The key is the German original.
+"Der Plan passt nicht zu diesem Rechner." = "The plan does not fit this computer."
+"Zum Installieren fehlt --yes. Daten auf den genannten Laufwerken gehen verloren." = "Add --yes to install. Data on the disks named above will be lost."
+"Die Firmware hat den Starteintrag nicht angenommen. Falls PinkStarOS nicht von selbst startet, im Startmenü der Firmware das Laufwerk wählen." = "The firmware did not accept the boot entry. If PinkStarOS does not start on its own, pick the disk in the firmware's boot menu."

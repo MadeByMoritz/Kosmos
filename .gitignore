@@ -1,0 +1,7 @@
+/target
+/dist
+/iso/work
+*.qcow2
+*.iso
+/tests/work
+__pycache__/
