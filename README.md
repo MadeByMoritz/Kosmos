@@ -34,7 +34,7 @@ Bis zur Bestätigung in der Zusammenfassung wird nichts verändert.
 
 ## Installieren
 
-Eine fertige ISO zum Herunterladen gibt es noch nicht. Wie sie gebaut wird, steht in [ISO bauen und testen](docs/build.md). Getestet ist Kosmos bisher in virtuellen Maschinen, noch nicht auf echter Hardware.
+Die fertige ISO steht im [Release von PinkStarOS](https://github.com/MadeByMoritz/PinkStarOS/releases). Wie sie gebaut wird, steht in [ISO bauen und testen](docs/build.md). Getestet ist Kosmos bisher in virtuellen Maschinen, noch nicht auf echter Hardware.
 
 1. ISO auf einen USB-Stick schreiben. **Alles auf dem Stick wird gelöscht**, `/dev/sdX` ist der Stick:
 

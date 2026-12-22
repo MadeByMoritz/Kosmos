@@ -31,7 +31,7 @@ SSH = ["-i", KEY, "-o", f"UserKnownHostsFile={STATE}/known_hosts", "-o", "Strict
        "-o", "LogLevel=ERROR", "-o", "ConnectTimeout=5"]
 PACKAGES = ("openssh-server mmdebstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin "
             "grub-efi-amd64-signed shim-signed mtools dosfstools apt-utils dpkg-dev curl gpg ca-certificates "
-            "librsvg2-bin zstd uidmap python3-pil jq debian-archive-keyring")
+            "librsvg2-bin zstd uidmap python3-pil jq debian-archive-keyring fdisk")
 
 
 def ssh(cmd: str, **kw) -> int:
@@ -86,13 +86,14 @@ def first_boot(m: vm.VM) -> None:
         m.expect(r"root@[^#]*# ", 60)
     m.prompt()
     pub = open(KEY + ".pub").read().strip()
-    # The image grows its root file system on its own only with cloud-init.
-    m.run("sfdisk -N1 --force /dev/vda <<< ', +' ; partx -u /dev/vda; resize2fs /dev/vda1", 60)
     m.run("mkfs.ext4 -q -L work /dev/vdb && mkdir -p /work && echo 'LABEL=work /work ext4 defaults 0 2' >> /etc/fstab"
           " && systemctl daemon-reload && mount /work", 60, check=True)
     m.run(f"mkdir -p -m 700 /root/.ssh && echo '{pub}' > /root/.ssh/authorized_keys", check=True)
     m.run(f"export DEBIAN_FRONTEND=noninteractive; apt-get update -q >/dev/null && "
           f"apt-get install -qy --no-install-recommends {PACKAGES} >/work/apt.log 2>&1", 600, check=True)
+    # The image grows its root file system on its own only with cloud-init,
+    # and it comes without sfdisk, so this has to wait for the packages.
+    m.run("sfdisk -N1 --force /dev/vda <<< ', +' ; partx -u /dev/vda; resize2fs /dev/vda1", 60, check=True)
 
 
 def build(args: list[str]) -> None:
