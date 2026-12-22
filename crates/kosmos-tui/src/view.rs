@@ -1146,7 +1146,7 @@ mod tests {
         keys(&mut w, &mut v, &[Key::Enter]);
         assert!(w.installing());
         let t = text(&v.draw(&w, 80, 24));
-        assert!(t.contains("Danke fürs Herunterladen"), "{t}");
+        assert!(t.contains("Danke fürs Installieren"), "{t}");
     }
 
     #[test]

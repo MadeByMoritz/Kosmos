@@ -19,12 +19,13 @@ pub struct Slide {
     pub link: &'static str,
 }
 
-pub const SLOGAN: &str = "Making the Future oder so..";
+/// Who the motto of madebymoritz.de is by.
 pub const SLOGAN_BY: &str = "Moritz Eckhard Nickel";
 /// Seconds one slide stays.
 pub const SECONDS: u64 = 9;
 
-/// In the language of the moment.
+/// In the language of the moment. The projects are the ones on
+/// madebymoritz.de, told the way Moritz would tell them.
 pub fn slides() -> Vec<Slide> {
     let s = |brand, title, text, link| Slide {
         brand,
@@ -35,50 +36,63 @@ pub fn slides() -> Vec<Slide> {
     vec![
         s(
             Brand::PinkStarOs,
-            tr("Danke fürs Herunterladen"),
-            tr("Schön, dass PinkStarOS auf diesen Rechner kommt. Der Rest läuft von allein."),
+            tr("Danke fürs Installieren"),
+            tr("PinkStarOS ist mein eigenes System, und es freut mich, dass es jetzt auf diesem Rechner landet. Der Rest läuft von allein."),
             "github.com/MadeByMoritz",
         ),
         s(
-            Brand::MoritzLabs,
-            tr("Das Hausbetriebssystem von MoritzLabs"),
-            tr("MoritzLabs betreibt öffentliche Dienste, die jeder frei nutzen kann: Zeitserver, DNS und Netzwerk-Werkzeuge."),
-            "moritzlabs.de",
-        ),
-        s(
             Brand::MadeByMoritz,
-            SLOGAN,
+            // The motto of madebymoritz.de, word for word, as a quotation.
+            tr("„Making the Future oder so..“"),
             SLOGAN_BY,
             "madebymoritz.de",
         ),
         s(
+            Brand::PinkStarOs,
+            "Orbit",
+            tr("Der Desktop ist von der Anmeldung bis zum Terminal Komet in Rust geschrieben. Ich arbeite selbst jeden Tag damit."),
+            "github.com/MadeByMoritz/orbit",
+        ),
+        s(
             Brand::MoritzLabs,
-            tr("DNS ohne Werbung und Tracker"),
-            tr("Verschlüsselt über DoH und DoT, mit Standorten in Frankfurt und Amsterdam. Geht auch auf dem Handy als privates DNS."),
+            "MoritzLabs DNS",
+            tr("Mein eigener Resolver mit eigener Filter-Engine: ohne Werbung und Tracker, verschlüsselt über DoH und DoT, mit Standorten in Frankfurt und Amsterdam. Geht auch auf dem Handy als privates DNS."),
             "dns.moritzlabs.de",
         ),
         s(
             Brand::MoritzLabs,
-            tr("Die Zeit direkt von den Atomuhren"),
-            tr("Der Zeitserver von MoritzLabs holt die Zeit von der PTB in Braunschweig und gibt sie mit NTS gesichert weiter."),
+            "MoritzLabs NTP",
+            tr("Ein öffentlicher Zeitserver. Die Zeit kommt von den Atomuhren der PTB in Braunschweig und geht mit NTS gesichert weiter. Dieser Rechner stellt seine Uhr gleich danach."),
             "ntp.moritzlabs.de",
         ),
         s(
-            Brand::PinkStarOs,
-            tr("Ein Desktop aus einem Guss"),
-            tr("Orbit ist in Rust geschrieben, vom Anmeldebildschirm bis zum Terminal Komet."),
-            "github.com/MadeByMoritz/orbit",
+            Brand::MadeByMoritz,
+            "Moritz Fonts",
+            tr("Die Schrift auf diesem Bildschirm habe ich von Grund auf selbst gebaut: Moritz Pulse für Titel, Moritz Beat für Text, Moritz Code für Code und Moritz Rhythm zum Lesen."),
+            "github.com/MadeByMoritz/fonts",
+        ),
+        s(
+            Brand::MadeByMoritz,
+            "MoritzEdit",
+            tr("Dateimanager und Editor fürs Terminal: zwei Ordner nebeneinander und ein Editor wie nano, aber mit Strg+C und Strg+V."),
+            "mzed",
         ),
         s(
             Brand::PinkStarOs,
-            tr("Programme mit einem Befehl"),
-            tr("PinkPkg kennt alle Pakete von Debian und alle Projekte von PinkStarOS."),
+            "PinkPkg",
+            tr("Programme mit einem Befehl. PinkPkg kennt alle Pakete von Debian und alle Projekte von PinkStarOS."),
             "sudo pinkpkg install",
         ),
         s(
             Brand::MadeByMoritz,
-            tr("Selbst gebaut, selbst betrieben"),
-            tr("Eigene Schriften, eigene Lizenz, eigene Server. Alle Projekte stehen auf der Startseite."),
+            "Moritz Open License",
+            tr("Eine Lizenz für alles, was ich veröffentliche: nutzen, ändern und weitergeben, auch kommerziell. Nur die Namen und Logos bleiben bei mir."),
+            "legal.madebymoritz.de/lizenzen",
+        ),
+        s(
+            Brand::MadeByMoritz,
+            tr("Selbst gebaut und selbst betrieben"),
+            tr("Eigene Schriften, eigene Lizenz, eigene Server. Alle Projekte laufen auf einer Seite zusammen."),
             "madebymoritz.de",
         ),
     ]
