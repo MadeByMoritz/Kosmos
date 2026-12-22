@@ -9,10 +9,12 @@ version=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Carg
 mkdir -p "$out"
 root=$(mktemp -d)
 
-control() { # directory depends description
+control() { # directory depends description long-description
+	name=$(basename "$1")
+	doc=$1/usr/share/doc/$name
 	mkdir -p "$1/DEBIAN"
 	cat >"$1/DEBIAN/control" <<-CONTROL
-		Package: $(basename "$1")
+		Package: $name
 		Version: $version
 		Architecture: amd64
 		Maintainer: MadeByMoritz <MadeByMoritz@users.noreply.github.com>
@@ -21,8 +23,12 @@ control() { # directory depends description
 		Depends: $2
 		Homepage: https://github.com/MadeByMoritz/Kosmos
 		Description: $3
+		$4
 	CONTROL
-	install -Dm644 LICENSE "$1/usr/share/doc/$(basename "$1")/copyright"
+	install -Dm644 LICENSE "$doc/copyright"
+	printf '%s (%s) stable; urgency=medium\n\n  * Release %s, see https://github.com/MadeByMoritz/Kosmos/releases\n\n -- MadeByMoritz <MadeByMoritz@users.noreply.github.com>  %s\n' \
+		"$name" "$version" "$version" "$(date -R -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}")" |
+		gzip -9n >"$doc/changelog.gz"
 }
 pack() {
 	chmod 755 "$1"
@@ -30,8 +36,11 @@ pack() {
 }
 
 p=$root/pinkstaros-base s=packaging/pinkstaros-base
-control "$p" "base-files, dpkg, libc6 (>= 2.41), libgcc-s1, mount, util-linux" \
-	"identity and basic settings of PinkStarOS"
+control "$p" "libc6 (>= 2.41), libgcc-s1, mount" \
+	"identity and basic settings of PinkStarOS" \
+	" The name of the system in os-release, in the greeting and in the boot
+ menu, PinkStarOS as vendor for dpkg, and pinkstaros-esp-sync, which keeps
+ the EFI system partitions of a mirror alike."
 install -m755 $s/preinst $s/postinst $s/postrm "$p/DEBIAN/"
 install -Dm644 $s/os-release "$p/usr/lib/os-release"
 install -Dm644 $s/motd "$p/usr/share/pinkstaros/motd"
@@ -46,8 +55,11 @@ gzip -9n "$p/usr/share/man/man8/pinkstaros-esp-sync.8"
 pack "$p"
 
 p=$root/kosmos
-control "$p" "libc6 (>= 2.41), libgcc-s1, util-linux, fdisk, dosfstools, e2fsprogs, squashfs-tools, iproute2, console-setup" \
-	"installer of PinkStarOS"
+control "$p" "libc6 (>= 2.41), libgcc-s1, fdisk, dosfstools, e2fsprogs, squashfs-tools, iproute2, console-setup" \
+	"installer of PinkStarOS" \
+	" Kosmos installs PinkStarOS from its medium: a graphical and a text
+ interface without root rights, and the service that carries out the
+ confirmed plan. It is meant for the installation medium only."
 sed -i '/^Homepage/i Recommends: orbit-compositor, orbit-fonts, zfsutils-linux, cryptsetup-bin, btrfs-progs, efibootmgr, network-manager' "$p/DEBIAN/control"
 install -Dm755 "$bin/kosmosd" "$p/usr/sbin/kosmosd"
 install -Dm755 "$bin/kosmos-tui" "$p/usr/bin/kosmos-tui"
