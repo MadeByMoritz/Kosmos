@@ -100,7 +100,7 @@ def build(args: list[str]) -> None:
     keep = "find /work/src -mindepth 1 -delete 2>/dev/null; mkdir -p /work/src && tar -xf - -C /work/src"
     src = subprocess.Popen(["tar", "-cf", "-", "-C", REPO, "--exclude=./target/debug", "--exclude=./target/release/deps",
                             "--exclude=./target/release/build", "--exclude=./target/release/.fingerprint",
-                            "--exclude=./iso/work", "--exclude=./dist", "--exclude=./.git", "."], stdout=subprocess.PIPE)
+                            "--exclude=./iso/work", "--exclude=./tests/work", "--exclude=./dist", "--exclude=./.git", "."], stdout=subprocess.PIPE)
     if ssh(keep, stdin=src.stdout) != 0 or src.wait() != 0:
         raise SystemExit("builder: copying the sources failed")
     if ssh(f"cd /work/src && rm -rf /work/build/out && ZSTD={int(os.environ.get('ZSTD', '19'))} WORK=/work/build iso/build.sh " + " ".join(args)) != 0:
