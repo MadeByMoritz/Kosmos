@@ -259,6 +259,39 @@ fn a_failure_leads_back_to_the_summary() {
 }
 
 #[test]
+fn the_hint_of_stopping_ends_with_the_installation() {
+    let mut s = Session::new();
+    s.to(PageId::Summary);
+    s.w.set("confirm", Value::On(true));
+    s.w.forward();
+    s.settle();
+    s.w.done(Outcome {
+        request: "status",
+        response: Response::Status(Status {
+            phase: Phase::Running,
+            step: Some(Step::Format),
+            ..Status::default()
+        }),
+    });
+    s.w.cancel();
+    assert_eq!(s.w.notices().len(), 1, "the hint while the step runs");
+    s.w.done(Outcome {
+        request: "status",
+        response: Response::Status(Status {
+            phase: Phase::Cancelled,
+            step: Some(Step::Format),
+            mutated: true,
+            ..Status::default()
+        }),
+    });
+    assert!(
+        s.w.notices().is_empty(),
+        "nothing is being finished any more: {:?}",
+        s.w.notices().iter().map(|n| &n.1).collect::<Vec<_>>()
+    );
+}
+
+#[test]
 fn every_text_is_translated() {
     orbit_i18n::check::assert_complete(
         &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),

@@ -524,6 +524,13 @@ impl Wizard {
                     self.page = PageId::Done;
                     self.message = None;
                 }
+                // The hint that the step is still being finished is over
+                // as soon as nothing runs any more.
+                if self.page == PageId::Install
+                    && matches!(self.status.phase, Phase::Cancelled | Phase::Failed)
+                {
+                    self.message = None;
+                }
                 if before == (self.status.phase, self.status.step) {
                     Redraw::Nothing
                 } else {
