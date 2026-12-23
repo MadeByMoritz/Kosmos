@@ -439,6 +439,18 @@ impl Wizard {
             ));
             return Redraw::Page;
         }
+        // The passwords went with the first start. Without them the
+        // service refuses, and nothing in its words says where to go.
+        let gone = self.secrets.user.is_empty()
+            || (self.plan.root_login && self.secrets.root.is_empty())
+            || (self.plan.storage.encrypt && self.secrets.disk.is_empty());
+        if gone {
+            self.message = Some((
+                Tone::Danger,
+                tr("Nach einem Versuch sind die Passwörter nicht mehr gespeichert. Bitte zurückgehen und sie neu eingeben.").into(),
+            ));
+            return Redraw::Page;
+        }
         let request = Request::Install {
             plan: self.plan.clone(),
             secrets: self.secrets.clone(),

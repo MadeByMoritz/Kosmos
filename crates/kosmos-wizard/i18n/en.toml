@@ -22,6 +22,7 @@
 "Bis hierher wurde nichts verändert." = "Nothing has been changed so far."
 "Bitte beim Neustart den USB-Stick oder die DVD herausnehmen." = "Please remove the USB stick or DVD when the computer restarts."
 "Bitte zuerst bestätigen, was mit den Laufwerken passiert." = "Please confirm first what happens to the disks."
+"Nach einem Versuch sind die Passwörter nicht mehr gespeichert. Bitte zurückgehen und sie neu eingeben." = "After an attempt the passwords are no longer kept. Please go back and enter them again."
 "Browser" = "Browsers"
 "DNS-Server" = "DNS server"
 "Danach geht die Anmeldung mit: ssh {user}@{host}" = "Then log in with: ssh {user}@{host}"

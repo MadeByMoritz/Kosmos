@@ -259,6 +259,54 @@ fn a_failure_leads_back_to_the_summary() {
 }
 
 #[test]
+fn a_second_try_asks_for_the_passwords_again() {
+    let mut s = Session::new();
+    s.to(PageId::Summary);
+    s.w.set("confirm", Value::On(true));
+    s.w.forward();
+    s.settle();
+    assert_eq!(s.w.current(), PageId::Install);
+    s.w.done(Outcome {
+        request: "status",
+        response: Response::Status(Status {
+            phase: Phase::Cancelled,
+            step: Some(Step::Format),
+            mutated: true,
+            ..Status::default()
+        }),
+    });
+    s.next();
+    assert_eq!(s.w.current(), PageId::Summary);
+    s.w.set("confirm", Value::On(true));
+    s.w.forward();
+    let sent = s.w.tasks();
+    assert!(
+        !sent.iter().any(|t| matches!(t.0, Request::Install { .. })),
+        "nothing starts without a password"
+    );
+    assert_eq!(s.w.current(), PageId::Summary);
+    assert!(s
+        .w
+        .notices()
+        .iter()
+        .any(|(tone, text)| *tone == Tone::Danger && text.contains("Passwörter")));
+
+    // Typed in again, the second try starts.
+    s.w.back();
+    s.w.back();
+    assert_eq!(s.w.current(), PageId::Account);
+    s.to(PageId::Summary);
+    s.w.set("confirm", Value::On(true));
+    s.w.forward();
+    let sent = s.w.tasks();
+    let password = sent.iter().find_map(|t| match &t.0 {
+        Request::Install { secrets, .. } => Some(secrets.user.clone()),
+        _ => None,
+    });
+    assert_eq!(password.as_deref(), Some("sehr geheim"));
+}
+
+#[test]
 fn the_hint_of_stopping_ends_with_the_installation() {
     let mut s = Session::new();
     s.to(PageId::Summary);
