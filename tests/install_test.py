@@ -39,6 +39,7 @@ CASES = {
     "zfs-raidz1": (False, False, 3, "server", {"filesystem": "zfs", "raid": "raidz1"}, {}),
     "beside": (True, True, 1, "server", {"filesystem": "ext4"}, {}),
     "manual": (True, False, 1, "server", {"filesystem": "ext4"}, {}),
+    "old-raid": (True, False, 1, "server", {"filesystem": "ext4"}, {}),
     "desktop": (True, False, 2, "desktop", {"filesystem": "zfs", "raid": "mirror"},
                 {"browsers": ["firefox", "chromium"], "apps": ["office", "mail", "media", "images", "printing",
                                                                          "neo", "tools"]}),
@@ -108,10 +109,38 @@ def plan(case: str, key: str) -> dict:
     return p
 
 
+LIVE = "boot=live noeject kosmos.ui=none systemd.debug_shell=ttyS0 console=ttyS0 loglevel=4"
+
+
+def old_raid(iso: str, kernel: tuple[str, str], disks: list[str], varsfile: str) -> None:
+    """Leave a software RAID of an earlier system on the disk and switch off.
+
+    The medium has to be started again for the installation: an array it
+    puts together on its way up makes the disk count as in use.
+    """
+    m = vm.VM(disks, iso=iso, uefi=True, vars_file=varsfile, mem=2300, cpus=4, kernel=(*kernel, LIVE), net=False)
+    ok = False
+    try:
+        m.expect(r"root@[^#]*# |# $", 120)
+        m.prompt()
+        m.run("systemctl is-system-running --wait", 90)
+        m.run("printf 'label: gpt\\n,2G,R\\n,2G,R\\n' | sfdisk -q /dev/vda && udevadm settle && "
+              "mdadm --create /dev/md77 --run --level=1 --raid-devices=2 --metadata=1.2 /dev/vda1 /dev/vda2 && "
+              "mkfs.ext4 -q /dev/md77 && sync", check=True)
+        m.send("systemctl poweroff\n")
+        if not m.wait_off(60):
+            raise RuntimeError("the medium does not power off")
+        ok = True
+    finally:
+        m.close(keep=not ok)
+
+
 def install(iso: str, kernel: tuple[str, str], case: str, disks: list[str], varsfile: str, pub: str) -> None:
     uefi, sb, *_ = CASES[case]
+    if case == "old-raid":
+        old_raid(iso, kernel, disks, varsfile)
     m = vm.VM(disks, iso=iso, uefi=uefi, secure_boot=sb, vars_file=varsfile if uefi else None, mem=2300, cpus=4,
-              kernel=(*kernel, "boot=live noeject kosmos.ui=none systemd.debug_shell=ttyS0 console=ttyS0 loglevel=4"),
+              kernel=(*kernel, LIVE),
               net=False)
     ok = False
     try:
@@ -134,6 +163,11 @@ def install(iso: str, kernel: tuple[str, str], case: str, disks: list[str], vars
                   "mkfs.vfat -F 32 /dev/vda1 >/dev/null && mkfs.ext4 -q -L Daten /dev/vda2 && "
                   "mount /dev/vda2 /mnt && echo bleibt >/mnt/datei && umount /mnt && "
                   "mount /dev/vda1 /mnt && mkdir -p /mnt/EFI/Other && echo x >/mnt/EFI/Other/x.efi && umount /mnt", check=True)
+        if case == "old-raid":
+            # The medium leaves arrays alone until somebody asks for them.
+            rc, out = m.run("cat /proc/mdstat")
+            if "active" in out:
+                raise RuntimeError("the medium started the old array:\n" + out)
         t = time.time()
         rc, out = m.run("kosmosd --apply /run/plan.json --secrets /run/secrets.json --yes", 900)
         with open(os.path.join(WORK, f"{case}.log"), "w") as f:

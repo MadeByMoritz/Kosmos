@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+# The medium never starts arrays it finds: /etc/mdadm/mdadm.conf says
+# "AUTO -all". The hook of mdadm does not take a configuration without
+# ARRAY lines into the initramfs, it writes one of its own there, and that
+# one has no such line. So every old array was put together before the
+# system proper started, and Kosmos refused its disks as "in use". This
+# hook runs after that one and puts the file of the medium back.
+PREREQ="mdadm"
+prereqs() {
+	echo "$PREREQ"
+}
+case "${1:-}" in
+prereqs)
+	prereqs
+	exit 0
+	;;
+esac
+
+if [ -f /etc/mdadm/mdadm.conf ] && [ -d "$DESTDIR/etc/mdadm" ]; then
+	cp /etc/mdadm/mdadm.conf "$DESTDIR/etc/mdadm/mdadm.conf"
+fi
