@@ -44,7 +44,7 @@ CASES = {
     "old-raid": (True, False, 1, "server", {"filesystem": "ext4"}, {}),
     "desktop": (True, False, 2, "desktop", {"filesystem": "zfs", "raid": "mirror"},
                 {"browsers": ["firefox", "chromium"], "apps": ["office", "mail", "media", "images", "printing",
-                                                                         "neo", "tools"]}),
+                                                                         "neo", "starsync", "tools"]}),
 }
 
 

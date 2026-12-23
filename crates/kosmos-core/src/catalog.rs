@@ -170,6 +170,17 @@ pub const ENTRIES: &[Entry] = &[
         false
     ),
     entry!(
+        "starsync",
+        App,
+        "StarSync",
+        mark("Android-Telefon verbinden: Benachrichtigungen, Dateien, Bildschirm"),
+        ["starsync"],
+        [],
+        On,
+        No,
+        false
+    ),
+    entry!(
         "tools",
         App,
         mark("Werkzeuge für die Konsole"),
