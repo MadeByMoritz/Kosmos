@@ -287,6 +287,11 @@ stage_try() {
 	done
 	chroot "$ROOT" useradd --create-home --shell /bin/bash --comment PinkStarOS --groups "$groups" pinkstar
 	echo 'pinkstar:pinkstar' | chroot "$ROOT" chpasswd
+	# Nobody is locked out of a system to try, and the screen stays on
+	# while Kosmos installs from it.
+	mkdir -p "$ROOT/home/pinkstar/.config/pinkstaros"
+	printf 'version = 2\n\n[idle]\nlock_after_minutes = 0\nscreen_off_after_minutes = 0\n' >"$ROOT/home/pinkstar/.config/pinkstaros/desktop.toml"
+	chroot "$ROOT" chown -R pinkstar:pinkstar /home/pinkstar/.config
 	chroot "$ROOT" passwd --lock root
 	# As Kosmos sets a desktop up.
 	chroot "$ROOT" systemctl enable orbit-greeterd.service NetworkManager.service kosmosd.service pinkstaros-live.service

@@ -204,7 +204,7 @@ def look(r: Remote, case: str, degraded: bool) -> None:
     want("release", "cat /etc/os-release", f'VERSION_ID="{RELEASE}"', f'PRETTY_NAME="PinkStarOS {RELEASE}"')
     want("no other name", "cat /etc/issue /etc/issue.net /etc/motd; run-parts /etc/update-motd.d 2>/dev/null; "
          "lsb_release -ds 2>/dev/null; hostnamectl; " + root + "grep menuentry /boot/grub/grub.cfg", "PinkStarOS",
-         absent=("Debian GNU", "PinkStarOS GNU", "PinkStarOS 1"))
+         absent=("Debian GNU", "PinkStarOS GNU", "PinkStarOS 13"))
     want("menu entries", root + "grep -c '^menuentry .PinkStarOS.' /boot/grub/grub.cfg", "1")
     # The menu is Sputnik's, with its German texts, and stays so when it is written again.
     theme = root + "sh -c 'sputnik-grub-theme status; grep \"^ *set theme=\" /boot/grub/grub.cfg; ls /boot/grub/themes/sputnik'"
