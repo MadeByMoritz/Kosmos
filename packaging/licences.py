@@ -23,13 +23,38 @@ while todo:
 crates = sorted((packages[i] for i in seen if (packages[i]["source"] or "").startswith("registry")),
                 key=lambda p: (p["name"], p["version"]))
 
+# For a crate that ships no licence file: the text of the licence its
+# Cargo.toml names, with the place the crate comes from.
+MIT = """Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE."""
+STANDARD = {"MIT": MIT}
+
 texts: dict[str, list[str]] = {}
 missing = []
 for p in crates:
     d = os.path.dirname(p["manifest_path"])
     files = [f for f in sorted(os.listdir(d))
              if re.match(r"(licen[cs]e|copying|notice|unlicense|copyright)", f, re.I) and os.path.isfile(os.path.join(d, f))]
-    if not files:
+    if not files and p["license"] in STANDARD:
+        t = (f"{p['license']} License\n\nThe crate ships no licence file. Its authors and its source: "
+             f"{p['repository'] or 'https://crates.io/crates/' + p['name']}\n\n{STANDARD[p['license']]}")
+        texts.setdefault(t, []).append(f"{p['name']} {p['version']}")
+    elif not files:
         missing.append(p["name"])
     for f in files:
         t = open(os.path.join(d, f), encoding="utf-8", errors="replace").read().strip()
