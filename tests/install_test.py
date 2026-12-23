@@ -25,6 +25,8 @@ import vm  # noqa: E402
 WORK = os.environ.get("KOSMOS_TEST", "tests/work")
 PORT = int(os.environ.get("KOSMOS_TEST_PORT", "22722"))
 PASSWORD = "Kosmos-Test-1"
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "manifests", "release")) as _f:
+    RELEASE = next(line.strip() for line in _f if line.strip() and not line.startswith("#"))
 
 CASES = {
     # name: (uefi, secure boot, disks, profile, storage, extras)
@@ -198,6 +200,8 @@ def look(r: Remote, case: str, degraded: bool) -> None:
 
     root = f"echo {PASSWORD} | sudo -S -p '' "
     want("identity", "cat /etc/os-release", "PinkStarOS")
+    # The system says which release of PinkStarOS it is.
+    want("release", "cat /etc/os-release", f'VERSION_ID="{RELEASE}"', f'PRETTY_NAME="PinkStarOS {RELEASE}"')
     want("no other name", "cat /etc/issue /etc/issue.net /etc/motd; run-parts /etc/update-motd.d 2>/dev/null; "
          "lsb_release -ds 2>/dev/null; hostnamectl; " + root + "grep menuentry /boot/grub/grub.cfg", "PinkStarOS",
          absent=("Debian GNU", "PinkStarOS GNU", "PinkStarOS 1"))

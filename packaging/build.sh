@@ -42,7 +42,12 @@ control "$p" "libc6 (>= 2.41), libgcc-s1, mount" \
  menu, PinkStarOS as vendor for dpkg, and pinkstaros-esp-sync, which keeps
  the EFI system partitions of a mirror alike."
 install -m755 $s/preinst $s/postinst $s/postrm "$p/DEBIAN/"
-install -Dm644 $s/os-release "$p/usr/lib/os-release"
+# The version of PinkStarOS, not the one of this package: the system says
+# which release it is, in "About" and to every program that asks.
+release=$(grep -v '^#' manifests/release | head -n 1)
+install -d "$p/usr/lib"
+sed "s/@RELEASE@/$release/g" $s/os-release >"$p/usr/lib/os-release"
+chmod 644 "$p/usr/lib/os-release"
 install -Dm644 $s/motd "$p/usr/share/pinkstaros/motd"
 install -Dm644 $s/origin "$p/etc/dpkg/origins/pinkstaros"
 install -Dm644 $s/grub.cfg "$p/etc/default/grub.d/pinkstaros.cfg"
