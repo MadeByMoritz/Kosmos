@@ -12,7 +12,7 @@ export LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive
 cd "$(dirname "$0")/.."
 SRC=$PWD WORK=${WORK:-$PWD/iso/work} SUITE=trixie
 stages=("$@")
-[ ${#stages[@]} -gt 0 ] || stages=(components base packages pool zfs live image)
+[ ${#stages[@]} -gt 0 ] || stages=(components base packages pool zfs live try image)
 [ "$(id -u)" = 0 ] || { echo "build.sh: needs root" >&2; exit 1; }
 mkdir -p "$WORK"/{stamps,out,log}
 MIRROR=${MIRROR:-http://deb.debian.org/debian}
@@ -244,6 +244,73 @@ stage_live() {
 	ls -la "$WORK/tree/live"
 }
 
+# The desktop to try without installing: what Kosmos puts on a disk when
+# every choice is left as offered, with a user who is signed in at once and
+# with Kosmos in the start menu. A layer on the base system of its own,
+# started with "module=desktop" instead of the layer of the installer.
+# Only the second, larger medium carries it.
+stage_try() {
+	local k rec pkgs flag groups g
+	k=$(ls "$WORK/debian/usr/lib/modules")
+	layer try "$WORK/layers/base" "$WORK/debian"
+	enter_mounts
+	mkdir -p "$ROOT/usr/share/icons/default"
+	apt_in update
+	target/release/kosmosd --live >"$WORK/try.tsv"
+	while IFS=$'\t' read -r rec pkgs; do
+		flag=--no-install-recommends
+		[ "$rec" = 0 ] || flag=--install-recommends
+		# shellcheck disable=SC2086 # a list of packages
+		apt_in install $flag $pkgs </dev/null
+	done <"$WORK/try.tsv"
+	# Kosmos and what it works with, as on the medium that only installs.
+	apt_in install --no-install-recommends $(list manifests/live.list) </dev/null
+	for f in usr/lib/systemd/system/kosmosd.service etc/lvm/lvmlocal.conf etc/mdadm/mdadm.conf; do
+		install -Dm644 "iso/live/$f" "$ROOT/$f"
+	done
+	cp -r --no-preserve=ownership iso/try/. "$ROOT/"
+	chmod 440 "$ROOT/etc/sudoers.d/pinkstaros-live"
+	chmod 644 "$ROOT/etc/pinkstaros/autologin"
+	printf 'de_DE.UTF-8 UTF-8\nen_US.UTF-8 UTF-8\n' >"$ROOT/etc/locale.gen"
+	chroot "$ROOT" locale-gen
+	echo 'LANG=de_DE.UTF-8' >"$ROOT/etc/locale.conf"
+	ln -sfn ../locale.conf "$ROOT/etc/default/locale"
+	sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="de"/' "$ROOT/etc/default/keyboard"
+	ln -sfn /usr/share/zoneinfo/Europe/Berlin "$ROOT/etc/localtime"
+	echo Europe/Berlin >"$ROOT/etc/timezone"
+	echo pinkstaros >"$ROOT/etc/hostname"
+	printf '127.0.0.1\tlocalhost\n127.0.1.1\tpinkstaros\n::1\tlocalhost ip6-localhost ip6-loopback\n' >"$ROOT/etc/hosts"
+	# The groups Kosmos gives the first user of an installed system.
+	groups=
+	for g in sudo adm cdrom audio video plugdev netdev bluetooth lpadmin scanner; do
+		! grep -q "^$g:" "$ROOT/etc/group" || groups=${groups:+$groups,}$g
+	done
+	chroot "$ROOT" useradd --create-home --shell /bin/bash --comment PinkStarOS --groups "$groups" pinkstar
+	echo 'pinkstar:pinkstar' | chroot "$ROOT" chpasswd
+	chroot "$ROOT" passwd --lock root
+	# As Kosmos sets a desktop up.
+	chroot "$ROOT" systemctl enable orbit-greeterd.service NetworkManager.service kosmosd.service pinkstaros-live.service
+	chroot "$ROOT" systemctl set-default graphical.target
+	# Nothing looks for updates of a system that lives in memory, and pools
+	# and arrays of the machine stay untouched until the user decides.
+	chroot "$ROOT" systemctl mask apt-daily.timer apt-daily-upgrade.timer man-db.timer pinkpkg-refresh.timer \
+		zfs-import-cache.service zfs-import-scan.service zfs-mount.service zfs-share.service zfs-zed.service \
+		zfs-volume-wait.service e2scrub_all.timer fstrim.timer NetworkManager-wait-online.service
+	tar -C "$ROOT" --extract --zstd --file "$WORK/tree/kosmos/zfs-$k.tar.zst" "usr/lib/modules/$k/updates"
+	chroot "$ROOT" depmod "$k"
+	leave_mounts
+	[ ! -e "$ROOT/usr/lib/systemd/systemd-resolved" ] || ln -sfn ../run/systemd/resolve/stub-resolv.conf "$ROOT/etc/resolv.conf"
+	printf '{"installer":"Kosmos %s","profile":"desktop","live":true}\n' \
+		"$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)" >"$ROOT/etc/pinkstaros/install.json"
+	clean_root "$ROOT"
+	drop "$ROOT"
+	# The medium starts with the kernel and the initrd of the installer.
+	rm -rf "$WORK/layers/try/boot" "$WORK/try"; mkdir -p "$WORK/try"
+	mksquashfs "$WORK/layers/try" "$WORK/try/desktop.squashfs" -comp zstd -Xcompression-level "${ZSTD:-19}" -b 1M -noappend -quiet -no-progress
+	printf 'base.squashfs\ndesktop.squashfs\n' >"$WORK/try/desktop.module"
+	ls -la "$WORK/try"
+}
+
 # medium.json and the checksums the installer looks at, the boot loaders, the ISO.
 stage_image() {
 	local tree=$WORK/tree tmp=$WORK/img version release theme fonts f
@@ -293,13 +360,24 @@ stage_image() {
 	mcopy -i "$tmp/esp.img" iso/boot/early.cfg ::EFI/debian/grub.cfg
 	mcopy -i "$tmp/esp.img" iso/boot/early.cfg ::boot/grub/grub.cfg
 
-	f=$WORK/out/PinkStarOS-$release-amd64.iso
-	xorriso -as mkisofs -quiet -V PinkStarOS -R -J -joliet-long -o "$f" \
-		--grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img -partition_offset 16 \
-		-b boot/grub/bios.img -no-emul-boot -boot-load-size 4 -boot-info-table --grub2-boot-info \
-		-append_partition 2 0xef "$tmp/esp.img" -appended_part_as_gpt \
-		-eltorito-alt-boot -e '--interval:appended_partition_2:all::' -no-emul-boot "$tree"
-	(cd "$WORK/out" && sha256sum "$(basename "$f")" >"$(basename "$f").sha256")
+	# Two media from one tree: the one that installs, and the one that
+	# also carries the desktop to try. The boot menu offers trying where
+	# that layer is on the medium.
+	medium() { # FILE [more of what xorriso puts on it]
+		local f=$1; shift
+		xorriso -as mkisofs -quiet -V PinkStarOS -R -J -joliet-long -o "$f" \
+			--grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img -partition_offset 16 \
+			-b boot/grub/bios.img -no-emul-boot -boot-load-size 4 -boot-info-table --grub2-boot-info \
+			-append_partition 2 0xef "$tmp/esp.img" -appended_part_as_gpt \
+			-eltorito-alt-boot -e '--interval:appended_partition_2:all::' -no-emul-boot "$@" "$tree"
+		(cd "$WORK/out" && sha256sum "$(basename "$f")" >"$(basename "$f").sha256")
+	}
+	rm -f "$WORK"/out/PinkStarOS-*
+	medium "$WORK/out/PinkStarOS-$release-amd64.iso"
+	if [ -s "$WORK/try/desktop.squashfs" ]; then
+		medium "$WORK/out/PinkStarOS-$release-live-amd64.iso" -graft-points \
+			"live/desktop.squashfs=$WORK/try/desktop.squashfs" "live/desktop.module=$WORK/try/desktop.module"
+	fi
 	ls -la "$WORK/out"
 }
 

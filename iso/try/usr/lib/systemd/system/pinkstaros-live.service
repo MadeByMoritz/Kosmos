@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+[Unit]
+Description=Language of the system to try
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target systemd-vconsole-setup.service keyboard-setup.service orbit-greeterd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/pinkstaros-live/setup
+
+[Install]
+WantedBy=sysinit.target

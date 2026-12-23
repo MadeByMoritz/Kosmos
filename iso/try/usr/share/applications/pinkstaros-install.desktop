@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install PinkStarOS
+Name[de]=PinkStarOS installieren
+Comment=Put PinkStarOS on this computer with Kosmos
+Comment[de]=PinkStarOS mit Kosmos auf diesen Rechner bringen
+Exec=/usr/lib/pinkstaros-live/install
+Icon=system-software-install
+Categories=System;
+Keywords=install;installer;kosmos;setup;
+Keywords[de]=installieren;Installation;Kosmos;einrichten;

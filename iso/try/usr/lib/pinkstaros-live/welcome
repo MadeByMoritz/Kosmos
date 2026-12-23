@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+# Says once after signing in what this system is. It stays until closed.
+case ${LANG:-de} in
+de*)
+	title='PinkStarOS zum Ausprobieren'
+	body='Dieses System läuft vom Stick im Arbeitsspeicher. Am Rechner ändert sich nichts, und nach dem Ausschalten ist alles wieder weg. Installieren: Startmenü › PinkStarOS installieren. Passwort für Sperre und sudo: pinkstar'
+	;;
+*)
+	title='PinkStarOS to try'
+	body='This system runs from the stick in memory. Nothing on the computer changes, and after switching off everything is gone. To install: start menu › Install PinkStarOS. Password for the lock and sudo: pinkstar'
+	;;
+esac
+# The notification server comes up with the desktop.
+i=0
+while [ $i -lt 40 ]; do
+	busctl --user call org.freedesktop.Notifications /org/freedesktop/Notifications \
+		org.freedesktop.Notifications Notify susssasa{sv}i \
+		PinkStarOS 0 distributor-logo "$title" "$body" 0 0 0 >/dev/null 2>&1 && exit 0
+	sleep 0.5
+	i=$((i + 1))
+done

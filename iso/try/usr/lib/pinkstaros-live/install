@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-MOL-1.0
+# Kosmos from the desktop of the system to try, in its language.
+case ${LANG:-de} in
+de*) lang=de ;;
+*) lang=en ;;
+esac
+exec kosmos-gui --lang "$lang"

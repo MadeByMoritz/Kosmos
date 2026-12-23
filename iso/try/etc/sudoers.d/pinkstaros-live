@@ -1,0 +1,2 @@
+# The user of the system to try. Nothing here is kept.
+pinkstar ALL=(ALL:ALL) NOPASSWD: ALL

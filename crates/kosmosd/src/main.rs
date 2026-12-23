@@ -31,7 +31,8 @@ fn usage() -> &'static str {
      kosmosd --machine\n\
      kosmosd --check PLAN\n\
      kosmosd --apply PLAN --secrets FILE --yes\n\
-     kosmosd --catalog\n"
+     kosmosd --catalog\n\
+     kosmosd --live\n"
 }
 
 fn main() -> ExitCode {
@@ -70,6 +71,10 @@ fn start() -> Result<(), String> {
                 print_catalog();
                 return Ok(());
             }
+            "--live" => {
+                print_live();
+                return Ok(());
+            }
             "--machine" => {
                 let m = machine::read(&state::Shared::default()).map_err(|f| f.detail)?;
                 println!(
@@ -106,6 +111,30 @@ fn print_catalog() {
             "{}\t{}\t{}\t{}",
             e.id,
             format!("{:?}", e.kind).to_lowercase(),
+            u8::from(e.recommends),
+            e.packages
+                .iter()
+                .chain(e.german)
+                .copied()
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+    }
+}
+
+/// `recommends packages…` of everything a desktop gets when every choice
+/// is left as offered, in both languages: what the medium runs as the
+/// system to try without installing.
+fn print_live() {
+    use catalog::{Kind, Offer};
+    use kosmos_core::plan::Profile;
+    for e in catalog::ENTRIES {
+        let offered = matches!(e.offer(Profile::Desktop), Offer::On | Offer::Always);
+        if e.kind == Kind::Internal || !offered {
+            continue;
+        }
+        println!(
+            "{}\t{}",
             u8::from(e.recommends),
             e.packages
                 .iter()

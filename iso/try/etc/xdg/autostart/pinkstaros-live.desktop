@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=PinkStarOS to try
+Name[de]=PinkStarOS zum Ausprobieren
+Exec=/usr/lib/pinkstaros-live/welcome
+NoDisplay=true
