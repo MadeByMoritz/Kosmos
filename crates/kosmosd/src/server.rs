@@ -156,7 +156,10 @@ impl Server {
                 ErrorCode::WifiFailed,
                 machine::wifi_connect(log, &ssid, &password),
             ),
-            Request::Review { plan } => self.review(&plan),
+            Request::Review { plan } => {
+                speak(&plan);
+                self.review(&plan)
+            }
             Request::Install {
                 plan,
                 secrets,
@@ -180,6 +183,7 @@ impl Server {
                 if !log.begin() {
                     return error(ErrorCode::Busy, "");
                 }
+                speak(&plan);
                 let shared = log.clone();
                 thread::spawn(move || install::run(&shared, plan, secrets));
                 Response::Done
@@ -239,6 +243,17 @@ fn set_keyboard(log: &Shared, k: &Keyboard) -> Result<(), Fault> {
         .go()
 }
 
+/// The service is started without a language. Its texts (what is wrong with
+/// a plan, what an installation reports) follow the plan, which carries the
+/// language of the front end.
+fn speak(plan: &Plan) {
+    orbit_i18n::set_language(if plan.language == "de" {
+        orbit_i18n::Language::German
+    } else {
+        orbit_i18n::Language::English
+    });
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -286,5 +301,26 @@ mod tests {
             "{{\"do\":\"hello\",\"protocol\":1}}\n{{\"do\":\"install\",\"plan\":{plan},\"secrets\":{{}},\"nonce\":\"\",\"fingerprint\":\"\"}}\n"
         ));
         assert!(s.contains("\"code\":\"stale\""), "{s}");
+    }
+
+    #[test]
+    fn the_texts_follow_the_language_of_the_plan() {
+        orbit_i18n::add_catalog(kosmos_core::CATALOG_EN);
+        let plan = |language: &str| -> Plan {
+            let json = format!(
+                r#"{{"version":1,"language":"{language}","locale":"de_DE.UTF-8","keyboard":{{"layout":"de"}},"timezone":"Europe/Berlin","hostname":"x","profile":"server","storage":{{"target":{{"kind":"whole-disks","disks":[]}},"filesystem":"ext4"}},"account":{{"full_name":"","username":"x"}}}}"#
+            );
+            serde_json::from_str(&json).unwrap_or_else(|e| panic!("{e}"))
+        };
+        speak(&plan("en"));
+        assert_eq!(
+            check::Problem::UserPassword.text(),
+            "Please set a password for the user account."
+        );
+        speak(&plan("de"));
+        assert_eq!(
+            check::Problem::UserPassword.text(),
+            "Bitte ein Passwort für das Benutzerkonto festlegen."
+        );
     }
 }
