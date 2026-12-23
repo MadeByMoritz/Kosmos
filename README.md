@@ -39,7 +39,7 @@ Die fertige ISO steht im [Release von PinkStarOS](https://github.com/MadeByMorit
 1. ISO auf einen USB-Stick schreiben. **Alles auf dem Stick wird gelöscht**, `/dev/sdX` ist der Stick:
 
    ```sh
-   sudo dd if=PinkStarOS-1.0.3-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+   sudo dd if=PinkStarOS-1.0.4-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
    ```
 
 2. Vom Stick starten und im Menü die grafische oder die Textversion wählen.

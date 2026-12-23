@@ -23,7 +23,7 @@ Die ISO liegt danach mit Prüfsumme in `dist/`. Sie heißt `PinkStarOS-<Version>
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-python3 tests/install_test.py dist/PinkStarOS-1.0.3-amd64.iso
+python3 tests/install_test.py dist/PinkStarOS-1.0.4-amd64.iso
 ```
 
 Das letzte installiert in virtuellen Maschinen, startet das Ergebnis von den eigenen Laufwerken und prüft es über SSH. Einzelne Fälle gehen mit ihrem Namen, etwa `zfs-uefi zfs-bios`.
