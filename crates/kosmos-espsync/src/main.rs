@@ -18,7 +18,7 @@ const ESP: &str = "/boot/efi";
 const WORK: &str = "/run/pinkstaros-esp-sync";
 
 fn main() -> ExitCode {
-    let mode = std::env::args().nth(1).unwrap_or_default();
+    let mode = arguments().nth(1).unwrap_or_default();
     let result = match mode.as_str() {
         "--mount" => mount_any().map(|()| 0),
         // At the end of the installation a missing partition is an error.
@@ -205,6 +205,13 @@ fn mirror(from: &Path, to: &Path) -> io::Result<usize> {
         changed += 1;
     }
     Ok(changed)
+}
+
+/// The command line like `std::env::args`. That one ends the program with a
+/// panic when an argument is not UTF-8; here such an argument arrives in a
+/// readable form and is answered like any other unknown argument.
+fn arguments() -> impl ExactSizeIterator<Item = String> {
+    std::env::args_os().map(|argument| argument.to_string_lossy().into_owned())
 }
 
 #[cfg(test)]

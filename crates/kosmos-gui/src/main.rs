@@ -26,7 +26,7 @@ fn main() -> ExitCode {
     orbit_i18n::set_language(language);
     let mut socket = PathBuf::from(SOCKET);
     let (mut demo, mut window) = (false, false);
-    let mut args = std::env::args().skip(1);
+    let mut args = arguments().skip(1);
     while let Some(a) = args.next() {
         match (a.as_str(), args.len()) {
             ("--demo", _) => demo = true,
@@ -64,6 +64,13 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// The command line like `std::env::args`. That one ends the program with a
+/// panic when an argument is not UTF-8; here such an argument arrives in a
+/// readable form and is answered like any other unknown argument.
+fn arguments() -> impl ExactSizeIterator<Item = String> {
+    std::env::args_os().map(|argument| argument.to_string_lossy().into_owned())
 }
 
 #[cfg(test)]
