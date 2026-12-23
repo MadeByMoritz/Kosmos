@@ -39,11 +39,13 @@ Die fertige ISO steht im [Release von PinkStarOS](https://github.com/MadeByMorit
 1. ISO auf einen USB-Stick schreiben. **Alles auf dem Stick wird gelöscht**, `/dev/sdX` ist der Stick:
 
    ```sh
-   sudo dd if=PinkStarOS-1.0.4-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+   sudo dd if=PinkStarOS-1.1.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress
    ```
 
 2. Vom Stick starten und im Menü die grafische oder die Textversion wählen.
 3. Den Seiten folgen. Beim Neustart den Stick abziehen.
+
+Es gibt zwei Abbilder. `PinkStarOS-<Version>-amd64.iso` installiert. `PinkStarOS-<Version>-live-amd64.iso` kann dasselbe und bietet im Startmenü zusätzlich **PinkStarOS ausprobieren, ohne zu installieren**: der fertige Desktop mit den Programmen der Vorauswahl, im Arbeitsspeicher, ohne den Rechner zu verändern (mindestens 4 GB Arbeitsspeicher). Von dort startet „PinkStarOS installieren“ im Startmenü denselben Installer. Das zweite Abbild ist rund 3 GB groß und liegt im Release in zwei Teilen, weil eine Datei dort höchstens 2 GiB haben darf; zusammengefügt wird es mit `cat PinkStarOS-<Version>-live-amd64.iso.part1 PinkStarOS-<Version>-live-amd64.iso.part2 > PinkStarOS-<Version>-live-amd64.iso`.
 
 Unter **Mehr** im Startmenü stehen ein einfacher Grafikmodus und die Installation über die serielle Konsole. Startet die grafische Version nicht, öffnet sich die Textversion.
 
