@@ -797,7 +797,11 @@ impl Wizard {
         ));
         (
             tr("Passt alles?"),
-            tr("Bis hierher wurde nichts verändert."),
+            if self.touched {
+                tr("Die Laufwerke sind nicht vollständig eingerichtet. Ein neuer Versuch fängt wieder von vorne an.")
+            } else {
+                tr("Bis hierher wurde nichts verändert.")
+            },
             f,
         )
     }

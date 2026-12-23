@@ -216,6 +216,8 @@ pub struct Wizard {
     /// The last lines of the log.
     pub log: Vec<String>,
     page: PageId,
+    /// An earlier attempt has already changed the disks.
+    touched: bool,
     secrets: Secrets,
     /// Repeated passwords.
     again: Secrets,
@@ -278,6 +280,7 @@ impl Wizard {
             status: Status::default(),
             log: Vec::new(),
             page: PageId::Welcome,
+            touched: false,
             secrets: Secrets::default(),
             again: Secrets::default(),
             mode: Mode::Whole,
@@ -401,6 +404,7 @@ impl Wizard {
             PageId::Install => {
                 // After an error: back to the summary, with a fresh look.
                 self.page = PageId::Access;
+                self.touched |= self.status.mutated;
                 self.status = Status::default();
                 self.go(true);
                 return Redraw::Page;

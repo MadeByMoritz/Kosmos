@@ -256,6 +256,34 @@ fn a_failure_leads_back_to_the_summary() {
     assert!(p.next.is_some() && p.lead.contains("nicht vollständig"));
     s.next();
     assert_eq!(s.w.current(), PageId::Summary);
+    assert!(
+        s.w.page().lead.contains("nicht vollständig"),
+        "the summary does not say that nothing was changed: {}",
+        s.w.page().lead
+    );
+}
+
+#[test]
+fn the_summary_says_that_nothing_was_changed_before_the_first_try() {
+    let mut s = Session::new();
+    s.to(PageId::Summary);
+    assert!(s.w.page().lead.contains("nichts verändert"));
+    s.w.set("confirm", Value::On(true));
+    s.w.forward();
+    s.settle();
+    // A check before anything is written fails: the disks are as before.
+    s.w.done(Outcome {
+        request: "status",
+        response: Response::Status(Status {
+            phase: Phase::Failed,
+            step: Some(Step::Preflight),
+            mutated: false,
+            ..Status::default()
+        }),
+    });
+    s.next();
+    assert_eq!(s.w.current(), PageId::Summary);
+    assert!(s.w.page().lead.contains("nichts verändert"));
 }
 
 #[test]
